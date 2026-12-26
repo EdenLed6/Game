@@ -41,6 +41,8 @@ import { checkTyped } from "../../japanese.js";
 // Per-step state. We keep this in module scope so re-entering the step
 // (e.g. after the back arrow) starts fresh — the shell's `goto()` calls
 // the renderer once per entry and we reset on first render.
+const SKIPPABLE_FROM = 10; // cards
+
 let practiceIndex = 0;
 
 export function Practice({ hostEl, lesson, journey, preserveState }) {
@@ -245,7 +247,10 @@ export function Practice({ hostEl, lesson, journey, preserveState }) {
     );
 
     btnCheck.addEventListener("click", () => {
-      const result = checkTyped(inputEl.value, card.answer || "");
+      // Digits and number words compare equal, so copying the prompt of a
+      // number card must not pass as an answer.
+      const copied = inputEl.value.trim().toLowerCase() === (card.prompt || "").toLowerCase();
+      const result = copied ? "wrong" : checkTyped(inputEl.value, card.answer || "");
       revealAnswer(result === "correct" ? true : result === "close" ? "close" : false);
       btnCheck.disabled = true;
       btnPeek.disabled = true;
@@ -263,6 +268,18 @@ export function Practice({ hostEl, lesson, journey, preserveState }) {
       btnPeek,
     );
 
+    // The booklet drills make some lessons long; nobody should be stuck in one.
+    const skipBtn = total > SKIPPABLE_FROM && !isLast
+      ? el("button", {
+          type: "button",
+          class: "lj-practice__skip",
+          onClick: () => {
+            journey.onContinueOverride = null; // it would only go to the next card
+            journey.advance();
+          },
+        }, "דלגו לדיבור")
+      : null;
+
     // ── Mount ──
     hostEl.innerHTML = "";
     hostEl.appendChild(
@@ -277,6 +294,7 @@ export function Practice({ hostEl, lesson, journey, preserveState }) {
         feedbackEl,
         answerCard,
         btnRow,
+        skipBtn,
       ),
     );
 

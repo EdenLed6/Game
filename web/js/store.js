@@ -17,7 +17,7 @@ const KEY_PROFILE_NAME    = NS + "profile_name";            // string
 const KEY_PROFILE_PHOTO   = NS + "profile_photo";           // dataURL
 
 // Display total — the 17 course lessons plus the 6 travel units
-export const TOTAL_LESSONS = 23;
+export const TOTAL_LESSONS = 30;
 
 // ---------- low-level helpers ----------
 function read(key, fallback = null) {

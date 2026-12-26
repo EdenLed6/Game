@@ -42,7 +42,7 @@ export function speakingPhrases(lesson) {
   }
   for (const c of lesson.practiceCards || []) {
     // "הפכו..." cards are conjugation drills, not something you would say.
-    if (/^(תרגמו לרומאג|כיצד אומרים|מה תגידו)/.test(c.promptLabel)) add(c.answer, c.prompt, "");
+    if (/^(תרגמו לרומאג|כיצד אומרים|מה תגידו|הזמינו|אמרו את|הרכיבו)/.test(c.promptLabel)) add(c.answer, c.prompt, "");
   }
   for (const v of lesson.vocabulary || []) {
     if (!/[/(]/.test(v.romaji + v.japanese)) add(v.romaji, v.hebrew, v.japanese);
