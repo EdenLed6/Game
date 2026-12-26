@@ -55,7 +55,7 @@ export function Review({ host, ctx }) {
         queue.length ? el("div", { class: "end__flower" }, hanamaru()) : null,
         el("h2", { class: "end__title" }, queue.length ? "סיימת להיום!" : "אין מה לחזור היום"),
         el("p", { class: "end__text" }, queue.length
-          ? `אמרת נכון ${said} מתוך ${queue.length} משפטים. השאר יחכו לכם לפעם הבאה.`
+          ? `אמרת נכון ${said} מתוך ${queue.length} משפטים. השאר יחכו לך לפעם הבאה.`
           : "סיימו שיעור, והמשפטים שלו יופיעו כאן.")));
       return;
     }
