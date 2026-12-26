@@ -53,7 +53,7 @@
       },
       {
         "japanese": "インスタグラム",
-        "romaji": "Insutagurama",
+        "romaji": "Insutaguramu",
         "hebrew": "Instagram",
         "emoji": "📸",
         "imageKeyword": "smartphone social media"
@@ -235,9 +235,9 @@
       {
         "promptLabel": "כיצד זה ביפנית? (Japanglish)",
         "prompt": "Instagram",
-        "answer": "Insutaguaramu",
+        "answer": "Insutaguramu",
         "answerSub": "",
-        "audioText": "Insutaguaramu",
+        "audioText": "Insutaguramu",
         "inputHint": "כתבו את התעתיק היפני..."
       }
     ]
@@ -801,7 +801,7 @@
       },
       {
         "japanese": "プログラマー",
-        "romaji": "Purogurema-",
+        "romaji": "Puroguramaa",
         "hebrew": "מתכנת/ת",
         "emoji": "💻",
         "imageKeyword": "programmer laptop coding screen"
@@ -959,13 +959,13 @@
       {
         "question": "איך אומרים 'האם אתה מתכנת?'",
         "options": [
-          "Watashi wa purogurema- desu",
-          "Anata wa purogurema- desu ka",
-          "Anata wa purogurema- ka",
-          "Purogurema- wa anata desu"
+          "Watashi wa puroguramaa desu",
+          "Anata wa puroguramaa desu ka",
+          "Anata wa puroguramaa ka",
+          "Puroguramaa wa anata desu"
         ],
         "correctIndex": 1,
-        "explanation": "Purogurema = Programmer, anata = אתה, שאלה = ka בסוף"
+        "explanation": "Puroguramaa = Programmer, anata = אתה, שאלה = ka בסוף"
       },
       {
         "question": "ביפנית 'desu' משמש עבור...",
@@ -5378,7 +5378,7 @@
     "grammarPoints": [
       {
         "title": "הזמנת אוכל — ください / おねがいします",
-        "content": "שתי דרכים לבקש:\n• ください (kudasai) — ישיר ומנומס\n• おねגaishimasu (onegaishimasu) — מנומס יותר",
+        "content": "שתי דרכים לבקש:\n• ください (kudasai) — ישיר ומנומס\n• おねがいします (onegaishimasu) — מנומס יותר",
         "pattern": "[item] を ください / おねがいします"
       },
       {
@@ -5994,7 +5994,7 @@
         "hebrew": "אני לא יכול/ה לאכול דג."
       },
       {
-        "romaji": "Kore wa nani desu ka?",
+        "romaji": "Kore wa nan desu ka?",
         "japanese": "これはなんですか？",
         "hebrew": "מה זה?"
       },

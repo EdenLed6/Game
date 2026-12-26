@@ -1,0 +1,110 @@
+{
+  "3": {
+    "title": "נעים להכיר",
+    "place": "פגישה ראשונה בין ימאדה טארו לקימורה ריהי",
+    "roles": { "A": "ימאדה", "B": "קימורה" },
+    "lines": [
+      { "who": "A", "romaji": "Konnichiwa. Hajimemashite.", "ja": "こんにちは。はじめまして。", "he": "שלום. נעים להכיר." },
+      { "who": "A", "romaji": "Watashi wa Yamada Tarou desu. Enjinia desu.", "ja": "わたしはやまだたろうです。エンジニアです。", "he": "אני ימאדה טארו. אני מהנדס." },
+      { "who": "A", "romaji": "Yoroshiku onegaishimasu.", "ja": "よろしくおねがいします。", "he": "שמח לשמור על קשר." },
+      { "who": "B", "romaji": "Hajimemashite.", "ja": "はじめまして。", "he": "נעים להכיר." },
+      { "who": "B", "romaji": "Watashi wa Kimura Rihi desu.", "ja": "わたしはきむらりひです。", "he": "אני קימורה ריהי." },
+      { "who": "B", "romaji": "Nihongo no sensei desu.", "ja": "にほんごのせんせいです。", "he": "אני מורה ליפנית." },
+      { "who": "B", "romaji": "Yoroshiku onegaishimasu.", "ja": "よろしくおねがいします。", "he": "שמחה לשמור על קשר." }
+    ]
+  },
+  "4": {
+    "title": "מאיפה את/ה?",
+    "place": "ימאדה פוגש את מאיה כהן מישראל",
+    "roles": { "A": "ימאדה", "B": "מאיה" },
+    "lines": [
+      { "who": "A", "romaji": "Konnichiwa. Hajimemashite.", "ja": "こんにちは。はじめまして。", "he": "שלום. נעים להכיר." },
+      { "who": "A", "romaji": "Watashi wa Yamada Tarou desu. Nihon jin desu.", "ja": "わたしはやまだたろうです。にほんじんです。", "he": "אני ימאדה טארו. אני יפני." },
+      { "who": "A", "romaji": "Yoroshiku onegaishimasu.", "ja": "よろしくおねがいします。", "he": "שמח לשמור על קשר." },
+      { "who": "B", "romaji": "Hajimemashite. Watashi wa Koen Maya desu.", "ja": "はじめまして。わたしはコーエン・マヤです。", "he": "נעים להכיר. אני מאיה כהן." },
+      { "who": "B", "romaji": "Isuraeru jin desu.", "ja": "イスラエルじんです。", "he": "אני ישראלית." },
+      { "who": "B", "romaji": "Heburaigo no sensei desu.", "ja": "ヘブライごのせんせいです。", "he": "אני מורה לעברית." },
+      { "who": "B", "romaji": "Yoroshiku onegaishimasu.", "ja": "よろしくおねがいします。", "he": "שמחה לשמור על קשר." }
+    ]
+  },
+  "5": {
+    "title": "קים סיני?",
+    "place": "שני חברים מדברים על אנשים שהם מכירים",
+    "roles": { "A": "השואל/ת", "B": "העונה" },
+    "lines": [
+      { "who": "A", "romaji": "Kimu san wa Chuugoku jin desu ka?", "ja": "キムさんはちゅうごくじんですか？", "he": "האם קים סיני?" },
+      { "who": "B", "romaji": "Iie, Kimu san wa Chuugoku jin janai desu.", "ja": "いいえ、キムさんはちゅうごくじんじゃないです。", "he": "לא, קים לא סיני." },
+      { "who": "B", "romaji": "Kankoku jin desu.", "ja": "かんこくじんです。", "he": "הוא קוריאני." },
+      { "who": "A", "romaji": "Suzuki san wa Kankoku jin desu ka?", "ja": "すずきさんはかんこくじんですか？", "he": "האם סוזוקי קוריאני?" },
+      { "who": "B", "romaji": "Iie, Kankoku jin janai desu.", "ja": "いいえ、かんこくじんじゃないです。", "he": "לא, הוא לא קוריאני." },
+      { "who": "B", "romaji": "Nihon jin desu.", "ja": "にほんじんです。", "he": "הוא יפני." }
+    ]
+  },
+  "7": {
+    "title": "זה סובה או ראמן?",
+    "place": "ליד השולחן במסעדה",
+    "roles": { "A": "הסועד/ת", "B": "החבר/ה" },
+    "lines": [
+      { "who": "A", "romaji": "Kore wa osoba desu ka?", "ja": "これはおそばですか？", "he": "האם זה סובה?" },
+      { "who": "B", "romaji": "Iie, sore wa raamen desu yo.", "ja": "いいえ、それはラーメンですよ。", "he": "לא, זה ראמן!" },
+      { "who": "B", "romaji": "Oishii desu yo.", "ja": "おいしいですよ。", "he": "זה טעים!" },
+      { "who": "A", "romaji": "Kore wa oniku desu ne.", "ja": "これはおにくですね。", "he": "זה בשר, נכון?" },
+      { "who": "B", "romaji": "Hai, oniku desu.", "ja": "はい、おにくです。", "he": "כן, זה בשר." }
+    ]
+  },
+  "12": {
+    "title": "מה את/ה אוכל/ת?",
+    "place": "הונדה וטקדה מזמינים אוכל ושתייה",
+    "roles": { "A": "טקדה", "B": "הונדה" },
+    "lines": [
+      { "who": "A", "romaji": "Honda san wa sakana wo tabemasu ka?", "ja": "ほんださんはさかなをたべますか？", "he": "הונדה, את/ה אוכל/ת דגים?" },
+      { "who": "B", "romaji": "Iie, watashi wa bejitarian desu.", "ja": "いいえ、わたしはベジタリアンです。", "he": "לא, אני צמחוני/ת." },
+      { "who": "B", "romaji": "Takeda san wa?", "ja": "たけださんは？", "he": "ומה איתך, טקדה?" },
+      { "who": "A", "romaji": "Watashi wa sakana wo tabemasu yo.", "ja": "わたしはさかなをたべますよ。", "he": "אני כן אוכל/ת דגים." },
+      { "who": "A", "romaji": "Biiru wo nomimasu ka?", "ja": "ビールをのみますか？", "he": "את/ה שותה בירה?" },
+      { "who": "B", "romaji": "Iie, biiru wa chotto...", "ja": "いいえ、ビールはちょっと…", "he": "לא, בירה זה קצת... (סירוב מנומס)" },
+      { "who": "B", "romaji": "Watashi wa wain wo nomimasu ne.", "ja": "わたしはワインをのみますね。", "he": "אני שותה יין." }
+    ]
+  },
+  "13": {
+    "title": "היום שלי",
+    "place": "מספרים על סדר היום",
+    "roles": { "A": "המספר/ת" },
+    "lines": [
+      { "who": "A", "romaji": "Watashi wa shichi ji ni okimasu.", "ja": "わたしは7じにおきます。", "he": "אני קם/ה בשבע." },
+      { "who": "A", "romaji": "Hachi ji ni asagohan wo tabemasu.", "ja": "8じにあさごはんをたべます。", "he": "בשמונה אני אוכל/ת ארוחת בוקר." },
+      { "who": "A", "romaji": "Ku ji ni shigoto wo shimasu.", "ja": "9じにしごとをします。", "he": "בתשע אני עובד/ת." },
+      { "who": "A", "romaji": "Juu ichi ji ni koohii wo nomimasu.", "ja": "11じにコーヒーをのみます。", "he": "באחת עשרה אני שותה קפה." },
+      { "who": "A", "romaji": "Juu shichi ji ni yoga wo shimasu.", "ja": "17じにヨガをします。", "he": "בחמש אחר הצהריים אני עושה יוגה." },
+      { "who": "A", "romaji": "Juu ku ji han ni bangohan wo tabemasu.", "ja": "19じはんにばんごはんをたべます。", "he": "בשבע וחצי בערב אני אוכל/ת ארוחת ערב." },
+      { "who": "A", "romaji": "Ni juu san ji ni nemasu.", "ja": "23じにねます。", "he": "באחת עשרה בלילה אני הולך/ת לישון." }
+    ]
+  },
+  "16": {
+    "title": "מה עשית אתמול?",
+    "place": "מספרים על אתמול",
+    "roles": { "A": "המספר/ת" },
+    "lines": [
+      { "who": "A", "romaji": "Watashi wa kinou roku ji ni okimashita.", "ja": "わたしはきのう6じにおきました。", "he": "אתמול קמתי בשש." },
+      { "who": "A", "romaji": "Uchi de asagohan wo tabemashita.", "ja": "うちであさごはんをたべました。", "he": "אכלתי ארוחת בוקר בבית." },
+      { "who": "A", "romaji": "Terebi de nihon no eiga wo mimashita.", "ja": "テレビでにほんのえいがをみました。", "he": "ראיתי סרט יפני בטלוויזיה." },
+      { "who": "A", "romaji": "Soshite, jimu ni ikimashita.", "ja": "そして、ジムにいきました。", "he": "ואז הלכתי לחדר כושר." },
+      { "who": "A", "romaji": "Jimu de yoga wo shimashita.", "ja": "ジムでヨガをしました。", "he": "עשיתי יוגה בחדר הכושר." },
+      { "who": "A", "romaji": "Hachi ji ni bangohan wo tabemashita.", "ja": "8じにばんごはんをたべました。", "he": "בשמונה אכלתי ארוחת ערב." }
+    ]
+  },
+  "23": {
+    "title": "יש ראמן צמחוני?",
+    "place": "מזמינים במסעדת ראמן",
+    "roles": { "A": "הלקוח/ה", "B": "המלצר/ית" },
+    "lines": [
+      { "who": "A", "romaji": "Suimasen, raamen wa arimasu ka?", "ja": "すいません、ラーメンはありますか？", "he": "סליחה, יש ראמן?" },
+      { "who": "B", "romaji": "Hai, tonkotsu raamen arimasu yo.", "ja": "はい、とんこつラーメンありますよ。", "he": "כן, יש ראמן טונקוטסו." },
+      { "who": "A", "romaji": "Tonkotsu? Tonkotsu wa nan desu ka?", "ja": "とんこつ？とんこつはなんですか？", "he": "טונקוטסו? מה זה טונקוטסו?" },
+      { "who": "B", "romaji": "Tonkotsu wa oniku desu. Butaniku desu.", "ja": "とんこつはおにくです。ぶたにくです。", "he": "טונקוטסו זה בשר. בשר חזיר." },
+      { "who": "A", "romaji": "Butaniku wa chotto...", "ja": "ぶたにくはちょっと…", "he": "בשר חזיר זה קצת... (סירוב מנומס)" },
+      { "who": "A", "romaji": "Bejitarian no raamen wa arimasu ka?", "ja": "ベジタリアンのラーメンはありますか？", "he": "יש ראמן צמחוני?" },
+      { "who": "B", "romaji": "Bejitarian... arimasen. Suimasen.", "ja": "ベジタリアン…ありません。すいません。", "he": "צמחוני... אין. סליחה." }
+    ]
+  }
+}

@@ -3,6 +3,8 @@
 // Mirrors the audio button behavior in the Android app — when the user
 // taps a vocab/example/practice card, we speak the Japanese text.
 
+import { hasJapanese, toJapanese } from "./japanese.js";
+
 let voicesReady = null;
 
 function ensureVoices() {
@@ -31,10 +33,15 @@ function pickVoice(voices, lang) {
   return voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix)) || null;
 }
 
+// Resolves when the voice has finished (dialogues wait for it before the next
+// line). Tap-to-speak callers can ignore the promise.
 export async function speak(text, opts = {}) {
   if (!text) return;
   if (!("speechSynthesis" in window)) return;
   const lang = opts.lang || "ja-JP";
+  // Lesson data is mostly romaji. A Japanese voice reads Latin letters as
+  // English or spells them out, so hand it Japanese script when we can.
+  if (lang === "ja-JP" && !hasJapanese(text)) text = toJapanese(text) || text;
   const rate = opts.rate ?? 0.95;
   const pitch = opts.pitch ?? 1.0;
 
@@ -50,8 +57,15 @@ export async function speak(text, opts = {}) {
   utter.pitch = pitch;
   if (voice) utter.voice = voice;
 
-  window.speechSynthesis.speak(utter);
+  await new Promise((resolve) => {
+    // Some browsers never fire `end` (no voice installed, app backgrounded).
+    const timer = setTimeout(resolve, 2500 + String(text).length * 350 / rate);
+    utter.onend = utter.onerror = () => { clearTimeout(timer); resolve(); };
+    window.speechSynthesis.speak(utter);
+  });
 }
+
+export const SLOW = 0.55;
 
 export function stopSpeaking() {
   if (!("speechSynthesis" in window)) return;

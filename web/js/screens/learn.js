@@ -25,6 +25,7 @@ import {
   getTotalXP,
   getStreak,
 } from "../store.js";
+import { duePhrases, SESSION_SIZE } from "../review.js";
 
 // Inject the screen-local stylesheet once (idempotent — won't double up).
 function ensureStylesheet() {
@@ -169,6 +170,15 @@ function renderHeader({ streak, xp }) {
   );
 }
 
+function renderReviewCard(count, router) {
+  const n = Math.min(count, SESSION_SIZE);
+  return el("button", { type: "button", class: "review-card", onClick: () => router.go("#/review") },
+    el("span", { class: "review-card__icon", "aria-hidden": "true" }, "🎤"),
+    el("span", {},
+      el("span", { class: "review-card__title" }, "חזרה יומית בקול"),
+      el("span", { class: "review-card__sub" }, n === 1 ? "משפט אחד מחכה לך" : `${n} משפטים מחכים לך`)));
+}
+
 export function Learn({ host, ctx }) {
   ensureStylesheet();
 
@@ -194,6 +204,9 @@ export function Learn({ host, ctx }) {
     nodeIdx += 1;
     return nodeEl;
   });
+
+  const due = duePhrases(lessons, completedIds).length;
+  if (due) listChildren.unshift(renderReviewCard(due, router));
 
   const screen = el("div", { class: "learn-screen" },
     renderHeader({ streak: getStreak(), xp: getTotalXP() }),
