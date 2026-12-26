@@ -213,3 +213,15 @@
   border-color: var(--color-primary, #C0362A);
   border-width: 1px;
 }
+
+.lj-practice__skip {
+  align-self: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: var(--primary, #C0362A);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

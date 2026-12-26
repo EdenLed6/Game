@@ -47,6 +47,7 @@ const UNITS = [
   { title: "פעלים",        emoji: "✍️", from: 9,  to: 13, color: "#F59E0B" },
   { title: "מתקדם",        emoji: "🏆", from: 14, to: 17, color: "#8B5CF6" },
   { title: "למטיילים",     emoji: "🗾", from: 18, to: 23, color: "#16A34A" },
+  { title: "שיחה בטיול",   emoji: "🎒", from: 24, to: 30, color: "#C0362A" },
 ];
 
 // Build the flat list of items (header / node) just like buildPathItems()

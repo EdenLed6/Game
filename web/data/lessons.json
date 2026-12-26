@@ -173,7 +173,7 @@
           "Lobu",
           "Rabu",
           "Ravu",
-          "Lobu"
+          "Rovu"
         ],
         "correctIndex": 1,
         "explanation": "L → R ו-V → B — שתי החלפות ביחד"
@@ -238,6 +238,22 @@
         "answer": "Insutaguramu",
         "answerSub": "",
         "audioText": "Insutaguramu",
+        "inputHint": "כתבו את התעתיק היפני..."
+      },
+      {
+        "promptLabel": "כיצד זה ביפנית? (Japanglish)",
+        "prompt": "Louis Vuitton",
+        "answer": "Rui biton",
+        "answerSub": "",
+        "audioText": "Rui biton",
+        "inputHint": "כתבו את התעתיק היפני..."
+      },
+      {
+        "promptLabel": "כיצד זה ביפנית? (Japanglish)",
+        "prompt": "Gal Gadot",
+        "answer": "Garu gadotto",
+        "answerSub": "",
+        "audioText": "Garu gadotto",
         "inputHint": "כתבו את התעתיק היפני..."
       }
     ]
@@ -540,6 +556,94 @@
         "answerSub": "すいません",
         "audioText": "Suimasen",
         "inputHint": "כתבו את הביטוי..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "אחת בצהריים. פגשתם את השכן, מר ימאדה.",
+        "answer": "Konnichiwa",
+        "answerSub": "",
+        "audioText": "Konnichiwa",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "בוקר, נכנסים לכיתה. ברכו את המורה (צורה מנומסת).",
+        "answer": "Ohayou gozaimasu",
+        "answerSub": "",
+        "audioText": "Ohayou gozaimasu",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "בוקר, נכנסים לכיתה. ברכו חברים (צורה יומיומית).",
+        "answer": "Ohayou",
+        "answerSub": "",
+        "audioText": "Ohayou",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "דרכתם למישהו על הרגל ברכבת צפופה.",
+        "answer": "Suimasen",
+        "answerSub": "",
+        "audioText": "Suimasen",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "נפל לכם ספר ומישהו הרים אותו (צורה מנומסת).",
+        "answer": "Arigatou gozaimasu",
+        "answerSub": "",
+        "audioText": "Arigatou gozaimasu",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "שמונה בערב. פגשתם את המורה בחנות נוחות.",
+        "answer": "Konbanwa",
+        "answerSub": "",
+        "audioText": "Konbanwa",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "הולכים לישון. מה אומרים למשפחה המארחת?",
+        "answer": "Oyasuminasai",
+        "answerSub": "",
+        "audioText": "Oyasuminasai",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "יוצאים מהבית.",
+        "answer": "Ittekimasu",
+        "answerSub": "",
+        "audioText": "Ittekimasu",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "חזרתם הביתה.",
+        "answer": "Tadaima",
+        "answerSub": "",
+        "audioText": "Tadaima",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "עומדים להתחיל לאכול.",
+        "answer": "Itadakimasu",
+        "answerSub": "",
+        "audioText": "Itadakimasu",
+        "inputHint": "כתבו את הברכה..."
+      },
+      {
+        "promptLabel": "מה תגידו במצב הזה?",
+        "prompt": "סיימתם לאכול.",
+        "answer": "Gochisousama deshita",
+        "answerSub": "",
+        "audioText": "Gochisousama deshita",
+        "inputHint": "כתבו את הברכה..."
       }
     ]
   },
@@ -1050,6 +1154,126 @@
         "answerSub": "",
         "audioText": "Kimura san wa mane-ja- desu ka",
         "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני מתכנת/ת.",
+        "answer": "Watashi wa puroguramaa desu.",
+        "answerSub": "",
+        "audioText": "Watashi wa puroguramaa desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "טאנקה הוא מהנדס.",
+        "answer": "Tanaka san wa enjinia desu.",
+        "answerSub": "",
+        "audioText": "Tanaka san wa enjinia desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "טאנקה היא מדריכה.",
+        "answer": "Tanaka san wa insutorakutaa desu.",
+        "answerSub": "",
+        "audioText": "Tanaka san wa insutorakutaa desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם סוזוקי הוא מנהל?",
+        "answer": "Suzuki san wa maneejaa desu ka?",
+        "answerSub": "",
+        "audioText": "Suzuki san wa maneejaa desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם סוזוקי הוא מנהל מכירות?",
+        "answer": "Suzuki san wa seerusu maneejaa desu ka?",
+        "answerSub": "",
+        "audioText": "Suzuki san wa seerusu maneejaa desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇯🇵 Tanaka",
+        "answer": "Tanaka san wa Nihon jin desu.",
+        "answerSub": "",
+        "audioText": "Tanaka san wa Nihon jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇺🇸 Tom",
+        "answer": "Tomu san wa Amerika jin desu.",
+        "answerSub": "",
+        "audioText": "Tomu san wa Amerika jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇷🇺 Bob",
+        "answer": "Bobu san wa Roshia jin desu.",
+        "answerSub": "",
+        "audioText": "Bobu san wa Roshia jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇬🇧 Anna",
+        "answer": "Anna san wa Igirisu jin desu.",
+        "answerSub": "",
+        "audioText": "Anna san wa Igirisu jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇨🇳 Wan",
+        "answer": "Wan san wa Chuugoku jin desu.",
+        "answerSub": "",
+        "audioText": "Wan san wa Chuugoku jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇰🇷 Kim",
+        "answer": "Kimu san wa Kankoku jin desu.",
+        "answerSub": "",
+        "audioText": "Kimu san wa Kankoku jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני יפני/ת.",
+        "answer": "Watashi wa Nihon jin desu.",
+        "answerSub": "",
+        "audioText": "Watashi wa Nihon jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם אתה יפני?",
+        "answer": "Anata wa Nihon jin desu ka?",
+        "answerSub": "",
+        "audioText": "Anata wa Nihon jin desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם קימורה סאן אמריקאי?",
+        "answer": "Kimura san wa Amerika jin desu ka?",
+        "answerSub": "",
+        "audioText": "Kimura san wa Amerika jin desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "דוד הוא צרפתי.",
+        "answer": "Dabido san wa Furansu jin desu.",
+        "answerSub": "",
+        "audioText": "Dabido san wa Furansu jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
   },
@@ -1308,6 +1532,110 @@
         "answerSub": "",
         "audioText": "Watashi wa sensei janaidesu",
         "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני לא ישראלי/ת.",
+        "answer": "Watashi wa Isuraeru jin janaidesu.",
+        "answerSub": "",
+        "audioText": "Watashi wa Isuraeru jin janaidesu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "טאנקה לא מהנדס.",
+        "answer": "Tanaka san wa enjinia janaidesu.",
+        "answerSub": "",
+        "audioText": "Tanaka san wa enjinia janaidesu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם אתה לא יפני?",
+        "answer": "Anata wa Nihon jin janaidesu ka?",
+        "answerSub": "",
+        "audioText": "Anata wa Nihon jin janaidesu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "קים היא לא מדריכה.",
+        "answer": "Kimu san wa insutorakutaa janaidesu.",
+        "answerSub": "",
+        "audioText": "Kimu san wa insutorakutaa janaidesu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "ואן סאן היא לא סינית.",
+        "answer": "Wan san wa Chuugoku jin janaidesu.",
+        "answerSub": "",
+        "audioText": "Wan san wa Chuugoku jin janaidesu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Watashi wa Rihi desu.",
+        "answer": "Watashi wa Rihi janaidesu.",
+        "answerSub": "אני לא ליהי.",
+        "audioText": "Watashi wa Rihi janaidesu",
+        "inputHint": "כתבו את המשפט בשלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Suzuki san wa enjinia desu.",
+        "answer": "Suzuki san wa enjinia janaidesu.",
+        "answerSub": "סוזוקי לא מהנדס/ת.",
+        "audioText": "Suzuki san wa enjinia janaidesu",
+        "inputHint": "כתבו את המשפט בשלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Tanaka san wa Kankoku jin desu.",
+        "answer": "Tanaka san wa Kankoku jin janaidesu.",
+        "answerSub": "טאנקה לא קוריאני/ת.",
+        "audioText": "Tanaka san wa Kankoku jin janaidesu",
+        "inputHint": "כתבו את המשפט בשלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Kimura san wa Furansu jin desu.",
+        "answer": "Kimura san wa Furansu jin janaidesu.",
+        "answerSub": "קימורה לא צרפתי/ה.",
+        "audioText": "Kimura san wa Furansu jin janaidesu",
+        "inputHint": "כתבו את המשפט בשלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Watashi wa seerusu maneejaa desu.",
+        "answer": "Watashi wa seerusu maneejaa janaidesu.",
+        "answerSub": "אני לא מנהל/ת מכירות.",
+        "audioText": "Watashi wa seerusu maneejaa janaidesu",
+        "inputHint": "כתבו את המשפט בשלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Noa san wa insutorakutaa desu.",
+        "answer": "Noa san wa insutorakutaa janaidesu.",
+        "answerSub": "נועה לא מדריכה.",
+        "audioText": "Noa san wa insutorakutaa janaidesu",
+        "inputHint": "כתבו את המשפט בשלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Nami san wa Nihon jin desu.",
+        "answer": "Nami san wa Nihon jin janaidesu.",
+        "answerSub": "נאמי לא יפני/ת.",
+        "audioText": "Nami san wa Nihon jin janaidesu",
+        "inputHint": "כתבו את המשפט בשלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Tomu san wa puroguramaa desu.",
+        "answer": "Tomu san wa puroguramaa janaidesu.",
+        "answerSub": "טום לא מתכנת.",
+        "audioText": "Tomu san wa puroguramaa janaidesu",
+        "inputHint": "כתבו את המשפט בשלילה..."
       }
     ]
   },
@@ -1669,6 +1997,62 @@
         "answerSub": "",
         "audioText": "Watashi no chugoku sumaho",
         "inputHint": "כתבו את התרגום לעברית..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זה ספר של ליהי.",
+        "answer": "Kore wa Rihi san no hon desu.",
+        "answerSub": "",
+        "audioText": "Kore wa Rihi san no hon desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זה טלפון של מאי.",
+        "answer": "Kore wa Mai san no sumaho desu.",
+        "answerSub": "",
+        "audioText": "Kore wa Mai san no sumaho desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זו מחברת של מייקו.",
+        "answer": "Kore wa Meiko san no no-to desu.",
+        "answerSub": "",
+        "audioText": "Kore wa Meiko san no no-to desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זה לא שעון של טאנקה.",
+        "answer": "Kore wa Tanaka san no tokei janaidesu.",
+        "answerSub": "",
+        "audioText": "Kore wa Tanaka san no tokei janaidesu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זו לא חולצה של סוזוקי.",
+        "answer": "Kore wa Suzuki san no shatsu janaidesu.",
+        "answerSub": "",
+        "audioText": "Kore wa Suzuki san no shatsu janaidesu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זה לא עט של תום.",
+        "answer": "Kore wa Tomu san no pen janaidesu.",
+        "answerSub": "",
+        "audioText": "Kore wa Tomu san no pen janaidesu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זה לא תיק של איש יפני.",
+        "answer": "Kore wa Nihon jin no kaban janaidesu.",
+        "answerSub": "",
+        "audioText": "Kore wa Nihon jin no kaban janaidesu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
   },
@@ -1908,6 +2292,54 @@
         "answerSub": "",
         "audioText": "Kore wa oniku desu ne",
         "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "איזה 'זה' מתאים? (kore / sore / are)",
+        "prompt": "📱 הטלפון ביד שלי",
+        "answer": "Kore",
+        "answerSub": "",
+        "audioText": "Kore",
+        "inputHint": "כתבו kore, sore או are..."
+      },
+      {
+        "promptLabel": "איזה 'זה' מתאים? (kore / sore / are)",
+        "prompt": "📗 הספר אצל מי ששומע אותי",
+        "answer": "Sore",
+        "answerSub": "",
+        "audioText": "Sore",
+        "inputHint": "כתבו kore, sore או are..."
+      },
+      {
+        "promptLabel": "איזה 'זה' מתאים? (kore / sore / are)",
+        "prompt": "⏰ השעון רחוק משנינו",
+        "answer": "Are",
+        "answerSub": "",
+        "audioText": "Are",
+        "inputHint": "כתבו kore, sore או are..."
+      },
+      {
+        "promptLabel": "איזה 'זה' מתאים? (kore / sore / are)",
+        "prompt": "💳 הכרטיס אצל מי ששומע אותי",
+        "answer": "Sore",
+        "answerSub": "",
+        "audioText": "Sore",
+        "inputHint": "כתבו kore, sore או are..."
+      },
+      {
+        "promptLabel": "איזה 'זה' מתאים? (kore / sore / are)",
+        "prompt": "🍼 הבקבוק ביד שלי",
+        "answer": "Kore",
+        "answerSub": "",
+        "audioText": "Kore",
+        "inputHint": "כתבו kore, sore או are..."
+      },
+      {
+        "promptLabel": "איזה 'זה' מתאים? (kore / sore / are)",
+        "prompt": "👛 הארנק רחוק משנינו",
+        "answer": "Are",
+        "answerSub": "",
+        "audioText": "Are",
+        "inputHint": "כתבו kore, sore או are..."
       }
     ]
   },
@@ -2226,6 +2658,254 @@
         "answerSub": "",
         "audioText": "Hyaku",
         "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "8",
+        "answer": "Hachi",
+        "answerSub": "",
+        "audioText": "Hachi",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "17",
+        "answer": "Juu nana",
+        "answerSub": "",
+        "audioText": "Juu nana",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "20",
+        "answer": "Ni juu",
+        "answerSub": "",
+        "audioText": "Ni juu",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "19",
+        "answer": "Juu kyuu",
+        "answerSub": "",
+        "audioText": "Juu kyuu",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "108",
+        "answer": "Hyaku hachi",
+        "answerSub": "",
+        "audioText": "Hyaku hachi",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "240",
+        "answer": "Ni hyaku yon juu",
+        "answerSub": "",
+        "audioText": "Ni hyaku yon juu",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "689",
+        "answer": "Roppyaku hachi juu kyuu",
+        "answerSub": "",
+        "audioText": "Roppyaku hachi juu kyuu",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "990",
+        "answer": "Kyuu hyaku kyuu juu",
+        "answerSub": "",
+        "audioText": "Kyuu hyaku kyuu juu",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "7000",
+        "answer": "Nana sen",
+        "answerSub": "",
+        "audioText": "Nana sen",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "9020",
+        "answer": "Kyuu sen ni juu",
+        "answerSub": "",
+        "audioText": "Kyuu sen ni juu",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "1995",
+        "answer": "Sen kyuu hyaku kyuu juu go",
+        "answerSub": "",
+        "audioText": "Sen kyuu hyaku kyuu juu go",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "2653",
+        "answer": "Ni sen roppyaku go juu san",
+        "answerSub": "",
+        "audioText": "Ni sen roppyaku go juu san",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "8300",
+        "answer": "Hassen san byaku",
+        "answerSub": "",
+        "audioText": "Hassen san byaku",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "5132",
+        "answer": "Go sen hyaku san juu ni",
+        "answerSub": "",
+        "audioText": "Go sen hyaku san juu ni",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "כתבו את המספר ביפנית (רומאג'י):",
+        "prompt": "6698",
+        "answer": "Roku sen roppyaku kyuu juu hachi",
+        "answerSub": "",
+        "audioText": "Roku sen roppyaku kyuu juu hachi",
+        "inputHint": "כתבו את המספר ביפנית..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Go",
+        "answer": "5",
+        "answerSub": "",
+        "audioText": "Go",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Kyuu",
+        "answer": "9",
+        "answerSub": "",
+        "audioText": "Kyuu",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Zero",
+        "answer": "0",
+        "answerSub": "",
+        "audioText": "Zero",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Juu",
+        "answer": "10",
+        "answerSub": "",
+        "audioText": "Juu",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Juu roku",
+        "answer": "16",
+        "answerSub": "",
+        "audioText": "Juu roku",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "San juu",
+        "answer": "30",
+        "answerSub": "",
+        "audioText": "San juu",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Yon juu hachi",
+        "answer": "48",
+        "answerSub": "",
+        "audioText": "Yon juu hachi",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Kyuu juu ni",
+        "answer": "92",
+        "answerSub": "",
+        "audioText": "Kyuu juu ni",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Juu nana",
+        "answer": "17",
+        "answerSub": "",
+        "audioText": "Juu nana",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Hyaku yon",
+        "answer": "104",
+        "answerSub": "",
+        "audioText": "Hyaku yon",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "San byaku",
+        "answer": "300",
+        "answerSub": "",
+        "audioText": "San byaku",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Roppyaku san juu",
+        "answer": "630",
+        "answerSub": "",
+        "audioText": "Roppyaku san juu",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Sen happyaku nana juu",
+        "answer": "1870",
+        "answerSub": "",
+        "audioText": "Sen happyaku nana juu",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Hassen juu go",
+        "answer": "8015",
+        "answerSub": "",
+        "audioText": "Hassen juu go",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Yon sen kyuu hyaku",
+        "answer": "4900",
+        "answerSub": "",
+        "audioText": "Yon sen kyuu hyaku",
+        "inputHint": "כתבו את המספר..."
+      },
+      {
+        "promptLabel": "איזה מספר זה? (כתבו בספרות)",
+        "prompt": "Ni sen san byaku go juu",
+        "answer": "2350",
+        "answerSub": "",
+        "audioText": "Ni sen san byaku go juu",
+        "inputHint": "כתבו את המספר..."
       }
     ]
   },
@@ -2466,6 +3146,70 @@
         "answerSub": "",
         "audioText": "Kasa",
         "inputHint": "כתבו את התעתיק היפני..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "🧢 הכובע הזה (קרוב לי) · ¥1200",
+        "answer": "Kono boushi wa sen ni hyaku en desu.",
+        "answerSub": "",
+        "audioText": "Kono boushi wa sen ni hyaku en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "☂️ המטרייה הזאת (קרוב לך) · ¥680",
+        "answer": "Sono kasa wa roppyaku hachi juu en desu.",
+        "answerSub": "",
+        "audioText": "Sono kasa wa roppyaku hachi juu en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "📗 הספר ההוא (רחוק) · ¥815",
+        "answer": "Ano hon wa happyaku juu go en desu.",
+        "answerSub": "",
+        "audioText": "Ano hon wa happyaku juu go en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "🖊️ העט הזה (קרוב לי) · ¥460",
+        "answer": "Kono pen wa yon hyaku roku juu en desu.",
+        "answerSub": "",
+        "audioText": "Kono pen wa yon hyaku roku juu en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "👛 הארנק ההוא (רחוק) · ¥8600",
+        "answer": "Ano saifu wa hassen roppyaku en desu.",
+        "answerSub": "",
+        "audioText": "Ano saifu wa hassen roppyaku en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "👕 החולצה הזאת (קרוב לך) · ¥999",
+        "answer": "Sono shatsu wa kyuu hyaku kyuu juu kyuu en desu.",
+        "answerSub": "",
+        "audioText": "Sono shatsu wa kyuu hyaku kyuu juu kyuu en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "👜 התיק הזה (קרוב לי) · ¥2740",
+        "answer": "Kono kaban wa ni sen nana hyaku yon juu en desu.",
+        "answerSub": "",
+        "audioText": "Kono kaban wa ni sen nana hyaku yon juu en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "⌚ השעון הזה (קרוב לך) · ¥1300",
+        "answer": "Sono tokei wa sen san byaku en desu.",
+        "answerSub": "",
+        "audioText": "Sono tokei wa sen san byaku en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
   },
@@ -3072,10 +3816,10 @@
           "Kaemasu",
           "Kaerimasu",
           "Kaerumasu",
-          "Kaemasu"
+          "Kaeremasu"
         ],
         "correctIndex": 1,
-        "explanation": "kaeru = RU verb: מסירים -ru, מוסיפים -masu"
+        "explanation": "kaeru נראה כמו RU verb, אבל הוא U verb: ru → ri + masu"
       }
     ],
     "videoUrl": "https://player.vimeo.com/video/1033824712",
@@ -3231,6 +3975,70 @@
         "answerSub": "",
         "audioText": "Benkyou shimasen",
         "inputHint": "כתבו את צורת השלילה..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "🍔 סוזוקי אוכלת",
+        "answer": "Suzuki san wa tabemasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa tabemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "🎧 סוזוקי מקשיבה",
+        "answer": "Suzuki san wa kikimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa kikimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "☕ סוזוקי שותה",
+        "answer": "Suzuki san wa nomimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa nomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "🗣️ סוזוקי מדברת",
+        "answer": "Suzuki san wa hanashimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa hanashimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "📚 סוזוקי קוראת",
+        "answer": "Suzuki san wa yomimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa yomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "📺 סוזוקי צופה",
+        "answer": "Suzuki san wa mimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa mimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "🚶 סוזוקי הולכת",
+        "answer": "Suzuki san wa ikimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa ikimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "✏️ סוזוקי לומדת",
+        "answer": "Suzuki san wa benkyou shimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa benkyou shimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
   },
@@ -3490,6 +4298,54 @@
         "answer": "Watashi wa hamba-ga- wo tabemasu.",
         "answerSub": "",
         "audioText": "Watashi wa hamba-ga- wo tabemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "🍔 סוזוקי אוכלת המבורגר",
+        "answer": "Suzuki san wa hanbaagaa wo tabemasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa hanbaagaa wo tabemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "🎧 סוזוקי מקשיבה למוזיקה",
+        "answer": "Suzuki san wa ongaku wo kikimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa ongaku wo kikimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "☕ סוזוקי שותה קפה",
+        "answer": "Suzuki san wa koohii wo nomimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa koohii wo nomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "🗣️ סוזוקי מדברת יפנית",
+        "answer": "Suzuki san wa nihongo wo hanashimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa nihongo wo hanashimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "📖 סוזוקי קוראת ספר",
+        "answer": "Suzuki san wa hon wo yomimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa hon wo yomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הציור:",
+        "prompt": "📺 סוזוקי צופה בטלוויזיה",
+        "answer": "Suzuki san wa terebi wo mimasu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa terebi wo mimasu",
         "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
@@ -3845,6 +4701,70 @@
         "answerSub": "",
         "audioText": "Hachi ji",
         "inputHint": "כתבו את השעה בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי לוח הזמנים:",
+        "prompt": "7:30 · לקום",
+        "answer": "Watashi wa 7 ji han ni okimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 7 ji han ni okimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי לוח הזמנים:",
+        "prompt": "8:00 · לאכול ארוחת בוקר",
+        "answer": "Watashi wa 8 ji ni asagohan wo tabemasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 8 ji ni asagohan wo tabemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי לוח הזמנים:",
+        "prompt": "8:30 · לעבוד",
+        "answer": "Watashi wa 8 ji han ni shigoto wo shimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 8 ji han ni shigoto wo shimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי לוח הזמנים:",
+        "prompt": "12:00 · לאכול ארוחת צהריים",
+        "answer": "Watashi wa 12 ji ni hirugohan wo tabemasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 12 ji ni hirugohan wo tabemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי לוח הזמנים:",
+        "prompt": "16:00 · לשתות קפה (אמרו 4)",
+        "answer": "Watashi wa 4 ji ni koohii wo nomimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 4 ji ni koohii wo nomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי לוח הזמנים:",
+        "prompt": "18:00 · ללמוד יפנית (אמרו 6)",
+        "answer": "Watashi wa 6 ji ni nihongo wo benkyou shimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 6 ji ni nihongo wo benkyou shimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי לוח הזמנים:",
+        "prompt": "19:30 · לאכול ארוחת ערב (אמרו 7 וחצי)",
+        "answer": "Watashi wa 7 ji han ni bangohan wo tabemasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 7 ji han ni bangohan wo tabemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי לוח הזמנים:",
+        "prompt": "23:30 · לישון (אמרו 11 וחצי)",
+        "answer": "Watashi wa 11 ji han ni nemasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 11 ji han ni nemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
   },
@@ -4108,6 +5028,134 @@
         "answerSub": "",
         "audioText": "Ofisu",
         "inputHint": "כתבו את התעתיק היפני..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם מקום:",
+        "prompt": "💬 מטבח · לדבר יפנית",
+        "answer": "Watashi wa kicchin de nihongo wo hanashimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa kicchin de nihongo wo hanashimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם מקום:",
+        "prompt": "📺 סלון · לצפות בטלוויזיה",
+        "answer": "Watashi wa ribingu ruumu de terebi wo mimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa ribingu ruumu de terebi wo mimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם מקום:",
+        "prompt": "🏃 חדר כושר · לרוץ",
+        "answer": "Watashi wa jimu de hashirimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa jimu de hashirimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם מקום:",
+        "prompt": "🌙 מלון · לישון",
+        "answer": "Watashi wa hoteru de nemasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa hoteru de nemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם מקום:",
+        "prompt": "🌅 מלון · לקום",
+        "answer": "Watashi wa hoteru de okimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa hoteru de okimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם מקום:",
+        "prompt": "📖 משרד · לקרוא ספר",
+        "answer": "Watashi wa ofisu de hon wo yomimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa ofisu de hon wo yomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם מקום:",
+        "prompt": "🍜 מסעדה · לאכול",
+        "answer": "Watashi wa resutoran de tabemasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa resutoran de tabemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם מקום:",
+        "prompt": "🍻 פאב · לשתות בירה",
+        "answer": "Watashi wa pabu de biiru wo nomimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa pabu de biiru wo nomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם שעה ומקום:",
+        "prompt": "💬 מטבח · לדבר יפנית · שעה 4",
+        "answer": "Watashi wa 4 ji ni kicchin de nihongo wo hanashimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 4 ji ni kicchin de nihongo wo hanashimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם שעה ומקום:",
+        "prompt": "📺 סלון · לצפות בטלוויזיה · שעה 3",
+        "answer": "Watashi wa 3 ji ni ribingu ruumu de terebi wo mimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 3 ji ni ribingu ruumu de terebi wo mimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם שעה ומקום:",
+        "prompt": "🏃 חדר כושר · לרוץ · שעה 7",
+        "answer": "Watashi wa 7 ji ni jimu de hashirimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 7 ji ni jimu de hashirimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם שעה ומקום:",
+        "prompt": "🌙 מלון · לישון · שעה 10",
+        "answer": "Watashi wa 10 ji ni hoteru de nemasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 10 ji ni hoteru de nemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם שעה ומקום:",
+        "prompt": "🌅 מלון · לקום · שעה 6",
+        "answer": "Watashi wa 6 ji ni hoteru de okimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 6 ji ni hoteru de okimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם שעה ומקום:",
+        "prompt": "📖 משרד · לקרוא ספר · שעה 5",
+        "answer": "Watashi wa 5 ji ni ofisu de hon wo yomimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 5 ji ni ofisu de hon wo yomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם שעה ומקום:",
+        "prompt": "🍜 מסעדה · לאכול · שעה 1",
+        "answer": "Watashi wa 1 ji ni resutoran de tabemasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 1 ji ni resutoran de tabemasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם שעה ומקום:",
+        "prompt": "🍻 פאב · לשתות בירה · שעה 12",
+        "answer": "Watashi wa 12 ji ni pabu de biiru wo nomimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa 12 ji ni pabu de biiru wo nomimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
   },
@@ -4336,6 +5384,54 @@
         "answer": "Kinou jimu ni ikimashita.",
         "answerSub": "",
         "audioText": "Kinou jimu ni ikimashita",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם כיוון:",
+        "prompt": "🏋️ ללכת לחדר כושר",
+        "answer": "Watashi wa jimu ni ikimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa jimu ni ikimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם כיוון:",
+        "prompt": "🍽️ ללכת למסעדה",
+        "answer": "Watashi wa resutoran ni ikimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa resutoran ni ikimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם כיוון:",
+        "prompt": "🏨 ללכת למלון",
+        "answer": "Watashi wa hoteru ni ikimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa hoteru ni ikimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם כיוון:",
+        "prompt": "🛍️ ללכת לקניון",
+        "answer": "Watashi wa shoppingu mo-ru ni ikimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa shoppingu mo-ru ni ikimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם כיוון:",
+        "prompt": "🏖️ ללכת לים",
+        "answer": "Watashi wa umi ni ikimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa umi ni ikimasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט עם כיוון:",
+        "prompt": "🏠 לחזור הביתה",
+        "answer": "Watashi wa uchi ni kaerimasu.",
+        "answerSub": "",
+        "audioText": "Watashi wa uchi ni kaerimasu",
         "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
@@ -5105,6 +6201,70 @@
         "answerSub": "",
         "audioText": "Benkyou shimasendeshita",
         "inputHint": "כתבו את צורת העבר השלילי..."
+      },
+      {
+        "promptLabel": "הפכו לזמן עבר:",
+        "prompt": "Watashi wa sensei desu.",
+        "answer": "Watashi wa sensei deshita.",
+        "answerSub": "",
+        "audioText": "Watashi wa sensei deshita",
+        "inputHint": "כתבו את צורת העבר..."
+      },
+      {
+        "promptLabel": "הפכו לזמן עבר:",
+        "prompt": "Kore wa watashi no hon desu.",
+        "answer": "Kore wa watashi no hon deshita.",
+        "answerSub": "",
+        "audioText": "Kore wa watashi no hon deshita",
+        "inputHint": "כתבו את צורת העבר..."
+      },
+      {
+        "promptLabel": "הפכו לזמן עבר:",
+        "prompt": "Sore wa Suzuki san no pen janaidesu.",
+        "answer": "Sore wa Suzuki san no pen janakatta desu.",
+        "answerSub": "",
+        "audioText": "Sore wa Suzuki san no pen janakatta desu",
+        "inputHint": "כתבו את צורת העבר..."
+      },
+      {
+        "promptLabel": "הפכו לזמן עבר:",
+        "prompt": "Watashi wa puroguramaa desu.",
+        "answer": "Watashi wa puroguramaa deshita.",
+        "answerSub": "",
+        "audioText": "Watashi wa puroguramaa deshita",
+        "inputHint": "כתבו את צורת העבר..."
+      },
+      {
+        "promptLabel": "הפכו לזמן עבר:",
+        "prompt": "Okaasan wa nihongo no sensei janaidesu.",
+        "answer": "Okaasan wa nihongo no sensei janakatta desu.",
+        "answerSub": "",
+        "audioText": "Okaasan wa nihongo no sensei janakatta desu",
+        "inputHint": "כתבו את צורת העבר..."
+      },
+      {
+        "promptLabel": "הפכו לזמן עבר:",
+        "prompt": "Kore wa tomodachi no shigoto desu.",
+        "answer": "Kore wa tomodachi no shigoto deshita.",
+        "answerSub": "",
+        "audioText": "Kore wa tomodachi no shigoto deshita",
+        "inputHint": "כתבו את צורת העבר..."
+      },
+      {
+        "promptLabel": "הפכו לזמן עבר:",
+        "prompt": "Soko wa resutoran desu ka?",
+        "answer": "Soko wa resutoran deshita ka?",
+        "answerSub": "",
+        "audioText": "Soko wa resutoran deshita ka",
+        "inputHint": "כתבו את צורת העבר..."
+      },
+      {
+        "promptLabel": "הפכו לזמן עבר:",
+        "prompt": "Koko wa resutoran janaidesu.",
+        "answer": "Koko wa resutoran janakatta desu.",
+        "answerSub": "",
+        "audioText": "Koko wa resutoran janakatta desu",
+        "inputHint": "כתבו את צורת העבר..."
       }
     ]
   },
@@ -6638,6 +7798,2383 @@
         "answer": "Koko ni wa nani mo arimasen.",
         "answerSub": "",
         "audioText": "Koko ni wa nani mo arimasen",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "number": "מטיילים 7",
+    "title": "מילות שאלה",
+    "subtitle": "しつもん",
+    "emoji": "❓",
+    "grammarPoints": [
+      {
+        "title": "איך בונים שאלה",
+        "content": "לוקחים משפט רגיל, מחליפים את התשובה במילת שאלה, ומוסיפים ka בסוף.\nKore wa sakana desu = זה דג\nKore wa nan desu ka?‎ = מה זה?",
+        "pattern": "[נושא] wa + [מילת שאלה] + desu ka?‎"
+      },
+      {
+        "title": "nani או nan",
+        "content": "שתיהן אומרות \"מה\". לפני desu ולפני no אומרים nan:\nKore wa nan desu ka?‎ = מה זה?\nKore wa nan no niku desu ka?‎ = איזה בשר זה?",
+        "pattern": "なに / なん"
+      },
+      {
+        "title": "כמה: ikura או ikutsu",
+        "content": "ikura = כמה זה עולה (מחיר)\nikutsu = כמה יחידות",
+        "pattern": "いくら / いくつ"
+      }
+    ],
+    "vocabulary": [
+      {
+        "japanese": "なに",
+        "romaji": "Nani",
+        "hebrew": "מה",
+        "emoji": "❔",
+        "imageKeyword": "question"
+      },
+      {
+        "japanese": "どう",
+        "romaji": "Dou",
+        "hebrew": "איך",
+        "emoji": "🤔",
+        "imageKeyword": "how"
+      },
+      {
+        "japanese": "どこ",
+        "romaji": "Doko",
+        "hebrew": "איפה",
+        "emoji": "📍",
+        "imageKeyword": "where map"
+      },
+      {
+        "japanese": "いつ",
+        "romaji": "Itsu",
+        "hebrew": "מתי",
+        "emoji": "📅",
+        "imageKeyword": "when calendar"
+      },
+      {
+        "japanese": "だれ",
+        "romaji": "Dare",
+        "hebrew": "מי",
+        "emoji": "🧑",
+        "imageKeyword": "who person"
+      },
+      {
+        "japanese": "いくら",
+        "romaji": "Ikura",
+        "hebrew": "כמה (מחיר)",
+        "emoji": "💴",
+        "imageKeyword": "price"
+      },
+      {
+        "japanese": "なんじ",
+        "romaji": "Nanji",
+        "hebrew": "איזו שעה",
+        "emoji": "🕐",
+        "imageKeyword": "clock"
+      },
+      {
+        "japanese": "いくつ",
+        "romaji": "Ikutsu",
+        "hebrew": "כמה (יחידות)",
+        "emoji": "🔢",
+        "imageKeyword": "count"
+      },
+      {
+        "japanese": "どの",
+        "romaji": "Dono",
+        "hebrew": "איזה",
+        "emoji": "👉",
+        "imageKeyword": "which"
+      },
+      {
+        "japanese": "どうして",
+        "romaji": "Doushite",
+        "hebrew": "למה",
+        "emoji": "💭",
+        "imageKeyword": "why"
+      },
+      {
+        "japanese": "ツアー",
+        "romaji": "Tsuaa",
+        "hebrew": "סיור",
+        "emoji": "🚌",
+        "imageKeyword": "tour"
+      },
+      {
+        "japanese": "ガイド",
+        "romaji": "Gaido",
+        "hebrew": "מדריך/ת טיולים",
+        "emoji": "🚩",
+        "imageKeyword": "guide"
+      },
+      {
+        "japanese": "トイレ",
+        "romaji": "Toire",
+        "hebrew": "שירותים",
+        "emoji": "🚻",
+        "imageKeyword": "toilet"
+      },
+      {
+        "japanese": "ロビー",
+        "romaji": "Robii",
+        "hebrew": "לובי",
+        "emoji": "🛎️",
+        "imageKeyword": "hotel lobby"
+      }
+    ],
+    "examples": [
+      {
+        "romaji": "Tsuaa wa itsu desu ka?",
+        "japanese": "ツアーはいつですか？",
+        "hebrew": "מתי הסיור?"
+      },
+      {
+        "romaji": "Toire wa doko desu ka?",
+        "japanese": "トイレはどこですか？",
+        "hebrew": "איפה השירותים?"
+      },
+      {
+        "romaji": "Kore wa ikura desu ka?",
+        "japanese": "これはいくらですか？",
+        "hebrew": "כמה זה עולה?"
+      },
+      {
+        "romaji": "Kore wa nan no niku desu ka?",
+        "japanese": "これはなんのにくですか？",
+        "hebrew": "איזה בשר זה?"
+      },
+      {
+        "romaji": "Gaido wa dare desu ka?",
+        "japanese": "ガイドはだれですか？",
+        "hebrew": "מי המדריך/ה?"
+      },
+      {
+        "romaji": "Asagohan wa itsu desu ka?",
+        "japanese": "あさごはんはいつですか？",
+        "hebrew": "מתי ארוחת הבוקר?"
+      },
+      {
+        "romaji": "Asagohan wa doko desu ka?",
+        "japanese": "あさごはんはどこですか？",
+        "hebrew": "איפה ארוחת הבוקר?"
+      },
+      {
+        "romaji": "Asagohan wa ikura desu ka?",
+        "japanese": "あさごはんはいくらですか？",
+        "hebrew": "כמה עולה ארוחת הבוקר?"
+      }
+    ],
+    "exercises": [
+      {
+        "question": "מה פירוש Onsen wa doko desu ka‏?",
+        "options": [
+          "מתי האונסן?",
+          "איפה האונסן?",
+          "כמה עולה האונסן?",
+          "מי באונסן?"
+        ],
+        "correctIndex": 1,
+        "explanation": "doko = איפה"
+      },
+      {
+        "question": "איך שואלים \"מתי הסיור?\"",
+        "options": [
+          "Tsuaa wa itsu desu ka?",
+          "Tsuaa wa doko desu ka?",
+          "Tsuaa wa dare desu ka?",
+          "Tsuaa wa ikura desu ka?"
+        ],
+        "correctIndex": 0,
+        "explanation": "itsu = מתי"
+      },
+      {
+        "question": "מה פירוש Sore wa doko no osake desu ka‏?",
+        "options": [
+          "כמה עולה האלכוהול הזה?",
+          "של מי האלכוהול הזה?",
+          "מתי שותים את זה?",
+          "מאיפה האלכוהול הזה?"
+        ],
+        "correctIndex": 3,
+        "explanation": "doko no = של איפה, כלומר מאיפה"
+      },
+      {
+        "question": "מה פירוש Anata wa nani jin desu ka‏?",
+        "options": [
+          "מי אתה?",
+          "איפה אתה?",
+          "מאיזו ארץ אתה?",
+          "בן כמה אתה?"
+        ],
+        "correctIndex": 2,
+        "explanation": "nani jin = איש מאיזו מדינה"
+      },
+      {
+        "question": "מה חייב להופיע בסוף משפט עם מילת שאלה?",
+        "options": [
+          "ne",
+          "ka",
+          "yo",
+          "wa"
+        ],
+        "correctIndex": 1,
+        "explanation": "גם כשיש מילת שאלה מוסיפים ka"
+      },
+      {
+        "question": "איזו מילה שואלת על מחיר?",
+        "options": [
+          "Ikura",
+          "Ikutsu",
+          "Itsu",
+          "Dono"
+        ],
+        "correctIndex": 0,
+        "explanation": "ikura = כמה זה עולה, ikutsu = כמה יחידות"
+      }
+    ],
+    "videoUrl": "",
+    "practiceCards": [
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "מתי הסיור?",
+        "answer": "Tsuaa wa itsu desu ka?",
+        "answerSub": "",
+        "audioText": "Tsuaa wa itsu desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "מתי ארוחת הערב?",
+        "answer": "Bangohan wa itsu desu ka?",
+        "answerSub": "",
+        "audioText": "Bangohan wa itsu desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "איפה השירותים?",
+        "answer": "Toire wa doko desu ka?",
+        "answerSub": "",
+        "audioText": "Toire wa doko desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "איפה הלובי?",
+        "answer": "Robii wa doko desu ka?",
+        "answerSub": "",
+        "audioText": "Robii wa doko desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "כמה זה? (קרוב אליי)",
+        "answer": "Kore wa ikura desu ka?",
+        "answerSub": "",
+        "audioText": "Kore wa ikura desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "כמה הקפה?",
+        "answer": "Koohii wa ikura desu ka?",
+        "answerSub": "",
+        "audioText": "Koohii wa ikura desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "מה זה? (קרוב אליך)",
+        "answer": "Sore wa nan desu ka?",
+        "answerSub": "",
+        "audioText": "Sore wa nan desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "מה זה? (קרוב אליי)",
+        "answer": "Kore wa nan desu ka?",
+        "answerSub": "",
+        "audioText": "Kore wa nan desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "כמה ין זה? (קרוב אליך)",
+        "answer": "Sore wa nan en desu ka?",
+        "answerSub": "",
+        "audioText": "Sore wa nan en desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "מה זה? (רחוק משנינו)",
+        "answer": "Are wa nan desu ka?",
+        "answerSub": "",
+        "audioText": "Are wa nan desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "איפה שיבויה?",
+        "answer": "Shibuya wa doko desu ka?",
+        "answerSub": "",
+        "audioText": "Shibuya wa doko desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "מי המדריך/ה?",
+        "answer": "Gaido wa dare desu ka?",
+        "answerSub": "",
+        "audioText": "Gaido wa dare desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "number": "מטיילים 8",
+    "title": "קניות וכסף",
+    "subtitle": "かいもの",
+    "emoji": "🛍️",
+    "grammarPoints": [
+      {
+        "title": "משפטים לחנות",
+        "content": "Kore wa ikura desu ka?‎ = כמה זה עולה?\nKore wo sagashite imasu = אני מחפש/ת את זה\nShichaku shite mo ii desu ka?‎ = אפשר למדוד?\nKore kudasai = את זה בבקשה",
+        "pattern": "これください"
+      },
+      {
+        "title": "אפשר…? ויש…?",
+        "content": "שם עצם + ii desu ka?‎ = אפשר…?\nשם עצם + wa arimasu ka?‎ = האם יש…?\nDaijoubu desu = סבבה / בסדר",
+        "pattern": "N + いいですか？"
+      },
+      {
+        "title": "עשרות אלפים: man",
+        "content": "ביפנית לא אומרים \"עשרת אלפים\" עם sen אלא עם man.\n10,000 = ichi man\n25,000 = ni man go sen\n34,000 = san man yon sen",
+        "pattern": "いちまん・にまん・さんまん"
+      }
+    ],
+    "vocabulary": [
+      {
+        "japanese": "えん",
+        "romaji": "En",
+        "hebrew": "ין",
+        "emoji": "💴",
+        "imageKeyword": "yen"
+      },
+      {
+        "japanese": "ドル",
+        "romaji": "Doru",
+        "hebrew": "דולר",
+        "emoji": "💵",
+        "imageKeyword": "dollar"
+      },
+      {
+        "japanese": "ユーロ",
+        "romaji": "Yuuro",
+        "hebrew": "אירו",
+        "emoji": "💶",
+        "imageKeyword": "euro"
+      },
+      {
+        "japanese": "エーティーエム",
+        "romaji": "Ee tii emu",
+        "hebrew": "כספומט",
+        "emoji": "🏧",
+        "imageKeyword": "atm"
+      },
+      {
+        "japanese": "クレジットカード",
+        "romaji": "Kurejitto kaado",
+        "hebrew": "כרטיס אשראי",
+        "emoji": "💳",
+        "imageKeyword": "credit card"
+      },
+      {
+        "japanese": "げんきん",
+        "romaji": "Genkin",
+        "hebrew": "מזומן",
+        "emoji": "💰",
+        "imageKeyword": "cash"
+      },
+      {
+        "japanese": "おかね",
+        "romaji": "Okane",
+        "hebrew": "כסף",
+        "emoji": "🪙",
+        "imageKeyword": "money"
+      },
+      {
+        "japanese": "りょうがえ",
+        "romaji": "Ryougae",
+        "hebrew": "המרת כסף",
+        "emoji": "💱",
+        "imageKeyword": "exchange"
+      },
+      {
+        "japanese": "レシート",
+        "romaji": "Reshiito",
+        "hebrew": "קבלה",
+        "emoji": "🧾",
+        "imageKeyword": "receipt"
+      },
+      {
+        "japanese": "いちまん",
+        "romaji": "Ichi man",
+        "hebrew": "10,000",
+        "emoji": "🔟",
+        "imageKeyword": "ten thousand"
+      },
+      {
+        "japanese": "だいじょうぶです",
+        "romaji": "Daijoubu desu",
+        "hebrew": "סבבה / בסדר",
+        "emoji": "👌",
+        "imageKeyword": "ok"
+      },
+      {
+        "japanese": "じてんしゃ",
+        "romaji": "Jitensha",
+        "hebrew": "אופניים",
+        "emoji": "🚲",
+        "imageKeyword": "bicycle"
+      },
+      {
+        "japanese": "ジーンズ",
+        "romaji": "Jiinzu",
+        "hebrew": "ג'ינס",
+        "emoji": "👖",
+        "imageKeyword": "jeans"
+      }
+    ],
+    "examples": [
+      {
+        "romaji": "Kore wa ikura desu ka?",
+        "japanese": "これはいくらですか？",
+        "hebrew": "כמה זה עולה?"
+      },
+      {
+        "romaji": "Shichaku shite mo ii desu ka?",
+        "japanese": "しちゃくしてもいいですか？",
+        "hebrew": "אפשר למדוד?"
+      },
+      {
+        "romaji": "Kore wo sagashite imasu.",
+        "japanese": "これをさがしています。",
+        "hebrew": "אני מחפש/ת את זה."
+      },
+      {
+        "romaji": "Kore kudasai.",
+        "japanese": "これください。",
+        "hebrew": "את זה בבקשה."
+      },
+      {
+        "romaji": "Kurejitto kaado, ii desu ka?",
+        "japanese": "クレジットカード、いいですか？",
+        "hebrew": "אפשר בכרטיס אשראי?"
+      },
+      {
+        "romaji": "Reshiito wa arimasu ka?",
+        "japanese": "レシートはありますか？",
+        "hebrew": "יש קבלה?"
+      }
+    ],
+    "exercises": [
+      {
+        "question": "איך אומרים 10,000?",
+        "options": [
+          "Juu sen",
+          "Ichi man",
+          "Hyaku sen",
+          "Ichi sen"
+        ],
+        "correctIndex": 1,
+        "explanation": "סופרים לפי man, לא לפי אלפים"
+      },
+      {
+        "question": "מה פירוש Shichaku shite mo ii desu ka‏?",
+        "options": [
+          "אפשר למדוד?",
+          "כמה זה עולה?",
+          "יש מידה אחרת?",
+          "אפשר לשלם?"
+        ],
+        "correctIndex": 0,
+        "explanation": "shichaku = מדידה, mo ii desu ka = מותר…?"
+      },
+      {
+        "question": "מה זה genkin‏?",
+        "options": [
+          "קבלה",
+          "כרטיס אשראי",
+          "המרה",
+          "מזומן"
+        ],
+        "correctIndex": 3,
+        "explanation": "genkin = מזומן"
+      },
+      {
+        "question": "איך אומרים 34,000 ין?",
+        "options": [
+          "San juu yon sen en",
+          "San sen yon hyaku en",
+          "San man yon sen en",
+          "Yon man san sen en"
+        ],
+        "correctIndex": 2,
+        "explanation": "3 פעמים man ועוד 4 פעמים sen"
+      },
+      {
+        "question": "איך אומרים \"אני מחפש/ת את זה\"?",
+        "options": [
+          "Kore wa ikura desu ka",
+          "Kore wo sagashite imasu",
+          "Kore wo onegaishimasu",
+          "Kore wa nan desu ka"
+        ],
+        "correctIndex": 1,
+        "explanation": "sagashite imasu = מחפש/ת"
+      },
+      {
+        "question": "מה פירוש Daijoubu desu‏?",
+        "options": [
+          "סבבה, בסדר",
+          "תודה רבה",
+          "אין לנו",
+          "יקר מדי"
+        ],
+        "correctIndex": 0,
+        "explanation": "תשובה נוחה גם כדי לסרב בנימוס"
+      }
+    ],
+    "videoUrl": "",
+    "practiceCards": [
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "📓 מחברת · ¥450",
+        "answer": "No-to wa yon hyaku go juu en desu.",
+        "answerSub": "",
+        "audioText": "No-to wa yon hyaku go juu en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "☂️ מטרייה · ¥1,000",
+        "answer": "Kasa wa sen en desu.",
+        "answerSub": "",
+        "audioText": "Kasa wa sen en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "📰 עיתון · ¥160",
+        "answer": "Shinbun wa hyaku roku juu en desu.",
+        "answerSub": "",
+        "audioText": "Shinbun wa hyaku roku juu en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "📗 ספר · ¥1,500",
+        "answer": "Hon wa sen go hyaku en desu.",
+        "answerSub": "",
+        "audioText": "Hon wa sen go hyaku en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "👞 נעליים · ¥3,500",
+        "answer": "Kutsu wa san zen go hyaku en desu.",
+        "answerSub": "",
+        "audioText": "Kutsu wa san zen go hyaku en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "⌚ שעון · ¥10,000",
+        "answer": "Tokei wa ichi man en desu.",
+        "answerSub": "",
+        "audioText": "Tokei wa ichi man en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "👜 תיק · ¥20,000",
+        "answer": "Kaban wa ni man en desu.",
+        "answerSub": "",
+        "audioText": "Kaban wa ni man en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "👛 ארנק · ¥8,000",
+        "answer": "Saifu wa hassen en desu.",
+        "answerSub": "",
+        "audioText": "Saifu wa hassen en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "👖 ג'ינס · ¥9,000",
+        "answer": "Jiinzu wa kyuu sen en desu.",
+        "answerSub": "",
+        "audioText": "Jiinzu wa kyuu sen en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "🚲 אופניים · ¥25,000",
+        "answer": "Jitensha wa ni man go sen en desu.",
+        "answerSub": "",
+        "audioText": "Jitensha wa ni man go sen en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "📱 סמארטפון · ¥34,000",
+        "answer": "Sumaho wa san man yon sen en desu.",
+        "answerSub": "",
+        "audioText": "Sumaho wa san man yon sen en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "אמרו את המחיר לפי הציור:",
+        "prompt": "👒 כובע · ¥2,800",
+        "answer": "Boushi wa ni sen happyaku en desu.",
+        "answerSub": "",
+        "audioText": "Boushi wa ni sen happyaku en desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אפשר למדוד?",
+        "answer": "Shichaku shite mo ii desu ka?",
+        "answerSub": "",
+        "audioText": "Shichaku shite mo ii desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני מחפש/ת את זה.",
+        "answer": "Kore wo sagashite imasu.",
+        "answerSub": "",
+        "audioText": "Kore wo sagashite imasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "יש כספומט?",
+        "answer": "Ee tii emu wa arimasu ka?",
+        "answerSub": "",
+        "audioText": "Ee tii emu wa arimasu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "number": "מטיילים 9",
+    "title": "סופרים ומזמינים",
+    "subtitle": "ひとつ・ふたつ",
+    "emoji": "🔢",
+    "grammarPoints": [
+      {
+        "title": "הספירה היפנית",
+        "content": "למספרים רגילים צריך להוסיף \"מילת מדידה\". בספירה היפנית לא צריך, ולכן היא נוחה להזמנות:\nhitotsu 1, futatsu 2, mittsu 3, yottsu 4, itsutsu 5",
+        "pattern": "[מוצר] + ひとつ"
+      },
+      {
+        "title": "to (と) = ו",
+        "content": "מחבר בין שמות עצם.\nHanbaagaa hitotsu to hotto koohii futatsu = המבורגר אחד ושני קפה חם",
+        "pattern": "A と B"
+      },
+      {
+        "title": "kudasai או onegaishimasu",
+        "content": "kudasai = \"תביאו לי בבקשה\", לדברים פיזיים:\nOmizu kudasai\nonegaishimasu = \"בבקשה\", גם לדברים שאי אפשר להחזיק ביד:\nChekku in onegaishimasu (ולא kudasai)",
+        "pattern": "ください / おねがいします"
+      }
+    ],
+    "vocabulary": [
+      {
+        "japanese": "ひとつ",
+        "romaji": "Hitotsu",
+        "hebrew": "1 (יחידה אחת)",
+        "emoji": "1️⃣",
+        "imageKeyword": "one"
+      },
+      {
+        "japanese": "ふたつ",
+        "romaji": "Futatsu",
+        "hebrew": "2",
+        "emoji": "2️⃣",
+        "imageKeyword": "two"
+      },
+      {
+        "japanese": "みっつ",
+        "romaji": "Mittsu",
+        "hebrew": "3",
+        "emoji": "3️⃣",
+        "imageKeyword": "three"
+      },
+      {
+        "japanese": "よっつ",
+        "romaji": "Yottsu",
+        "hebrew": "4",
+        "emoji": "4️⃣",
+        "imageKeyword": "four"
+      },
+      {
+        "japanese": "いつつ",
+        "romaji": "Itsutsu",
+        "hebrew": "5",
+        "emoji": "5️⃣",
+        "imageKeyword": "five"
+      },
+      {
+        "japanese": "むっつ",
+        "romaji": "Muttsu",
+        "hebrew": "6",
+        "emoji": "6️⃣",
+        "imageKeyword": "six"
+      },
+      {
+        "japanese": "ななつ",
+        "romaji": "Nanatsu",
+        "hebrew": "7",
+        "emoji": "7️⃣",
+        "imageKeyword": "seven"
+      },
+      {
+        "japanese": "やっつ",
+        "romaji": "Yattsu",
+        "hebrew": "8",
+        "emoji": "8️⃣",
+        "imageKeyword": "eight"
+      },
+      {
+        "japanese": "ここのつ",
+        "romaji": "Kokonotsu",
+        "hebrew": "9",
+        "emoji": "9️⃣",
+        "imageKeyword": "nine"
+      },
+      {
+        "japanese": "とう",
+        "romaji": "Tou",
+        "hebrew": "10",
+        "emoji": "🔟",
+        "imageKeyword": "ten"
+      },
+      {
+        "japanese": "ホットドッグ",
+        "romaji": "Hotto doggu",
+        "hebrew": "נקניקייה בלחמנייה",
+        "emoji": "🌭",
+        "imageKeyword": "hot dog"
+      },
+      {
+        "japanese": "コーラ",
+        "romaji": "Koora",
+        "hebrew": "קולה",
+        "emoji": "🥤",
+        "imageKeyword": "cola"
+      },
+      {
+        "japanese": "オレンジジュース",
+        "romaji": "Orenji juusu",
+        "hebrew": "מיץ תפוזים",
+        "emoji": "🍊",
+        "imageKeyword": "orange juice"
+      },
+      {
+        "japanese": "ポテト",
+        "romaji": "Poteto",
+        "hebrew": "צ'יפס",
+        "emoji": "🍟",
+        "imageKeyword": "fries"
+      },
+      {
+        "japanese": "チェックイン",
+        "romaji": "Chekku in",
+        "hebrew": "צ'ק־אין",
+        "emoji": "🛎️",
+        "imageKeyword": "check in"
+      }
+    ],
+    "examples": [
+      {
+        "romaji": "Hotto koohii futatsu kudasai.",
+        "japanese": "ホットコーヒーふたつください。",
+        "hebrew": "שני קפה חם בבקשה."
+      },
+      {
+        "romaji": "Hanbaagaa hitotsu to hotto koohii futatsu.",
+        "japanese": "ハンバーガーひとつとホットコーヒーふたつ。",
+        "hebrew": "המבורגר אחד ושני קפה חם."
+      },
+      {
+        "romaji": "Hotto doggu to orenji juusu hitotsu.",
+        "japanese": "ホットドッグとオレンジジュースひとつ。",
+        "hebrew": "נקניקייה ומיץ תפוזים אחד."
+      },
+      {
+        "romaji": "Suimasen, supuun kudasai.",
+        "japanese": "すいません、スプーンください。",
+        "hebrew": "סליחה, תביאו לי כף בבקשה."
+      },
+      {
+        "romaji": "Chekku in onegaishimasu.",
+        "japanese": "チェックインおねがいします。",
+        "hebrew": "צ'ק־אין בבקשה."
+      },
+      {
+        "romaji": "Kore wo onegaishimasu.",
+        "japanese": "これをおねがいします。",
+        "hebrew": "את זה בבקשה."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "איך אומרים 3 יחידות?",
+        "options": [
+          "Futatsu",
+          "Mittsu",
+          "Yottsu",
+          "Muttsu"
+        ],
+        "correctIndex": 1,
+        "explanation": "mittsu = 3, muttsu = 6"
+      },
+      {
+        "question": "איך מבקשים צ'ק־אין?",
+        "options": [
+          "Chekku in onegaishimasu",
+          "Chekku in kudasai",
+          "Chekku in arimasu",
+          "Chekku in hitotsu"
+        ],
+        "correctIndex": 0,
+        "explanation": "kudasai מתאים רק לדברים פיזיים"
+      },
+      {
+        "question": "מה עושה to (と)?",
+        "options": [
+          "מסמן נושא",
+          "מסמן מקום",
+          "הופך לשאלה",
+          "מחבר שמות עצם: \"ו\""
+        ],
+        "correctIndex": 3,
+        "explanation": "Koohii to koora = קפה וקולה"
+      },
+      {
+        "question": "מה פירוש Hanbaagaa futatsu to koora hitotsu‏?",
+        "options": [
+          "המבורגר אחד ושתי קולות",
+          "שני המבורגרים ושתי קולות",
+          "שני המבורגרים וקולה אחת",
+          "שלושה המבורגרים"
+        ],
+        "correctIndex": 2,
+        "explanation": "futatsu = 2, hitotsu = 1"
+      },
+      {
+        "question": "כמה זה yattsu‏?",
+        "options": [
+          "4",
+          "8",
+          "6",
+          "9"
+        ],
+        "correctIndex": 1,
+        "explanation": "yottsu = 4, yattsu = 8"
+      },
+      {
+        "question": "מה אומרים כדי לקבל מים?",
+        "options": [
+          "Omizu kudasai",
+          "Omizu desu ka",
+          "Omizu to",
+          "Omizu wa nan desu ka"
+        ],
+        "correctIndex": 0,
+        "explanation": "מים הם דבר פיזי, ולכן kudasai"
+      }
+    ],
+    "videoUrl": "",
+    "practiceCards": [
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "☕☕ שני קפה חם",
+        "answer": "Hotto koohii futatsu",
+        "answerSub": "",
+        "audioText": "Hotto koohii futatsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🥤🥤🥤 שלוש קולות",
+        "answer": "Koora mittsu",
+        "answerSub": "",
+        "audioText": "Koora mittsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🌭 נקניקייה אחת",
+        "answer": "Hotto doggu hitotsu",
+        "answerSub": "",
+        "audioText": "Hotto doggu hitotsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🍔🍔 שני המבורגרים",
+        "answer": "Hanbaagaa futatsu",
+        "answerSub": "",
+        "audioText": "Hanbaagaa futatsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🍔🍔🍔🍔 ארבעה המבורגרים",
+        "answer": "Hanbaagaa yottsu",
+        "answerSub": "",
+        "audioText": "Hanbaagaa yottsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🫖🫖 שני תה שחור",
+        "answer": "Koucha futatsu",
+        "answerSub": "",
+        "audioText": "Koucha futatsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🍊🍊 שני מיץ תפוזים",
+        "answer": "Orenji juusu futatsu",
+        "answerSub": "",
+        "audioText": "Orenji juusu futatsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "☕ קפה חם אחד + 🫖 תה שחור אחד",
+        "answer": "Hotto koohii hitotsu to koucha hitotsu",
+        "answerSub": "",
+        "audioText": "Hotto koohii hitotsu to koucha hitotsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🥤🥤 שתי קולות + 🍊🍊 שני מיץ תפוזים",
+        "answer": "Koora futatsu to orenji juusu futatsu",
+        "answerSub": "",
+        "audioText": "Koora futatsu to orenji juusu futatsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🧋 קפה קר אחד + 🌭 נקניקייה אחת",
+        "answer": "Aisu koohii hitotsu to hotto doggu hitotsu",
+        "answerSub": "",
+        "audioText": "Aisu koohii hitotsu to hotto doggu hitotsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🌭🌭 שתי נקניקיות + 🍊 מיץ תפוזים אחד",
+        "answer": "Hotto doggu futatsu to orenji juusu hitotsu",
+        "answerSub": "",
+        "audioText": "Hotto doggu futatsu to orenji juusu hitotsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🍔🍔🍔 שלושה המבורגרים",
+        "answer": "Hanbaagaa mittsu",
+        "answerSub": "",
+        "audioText": "Hanbaagaa mittsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🍊 מיץ תפוזים + 🧋 קפה קר + 🥤 קולה, אחד מכל אחד",
+        "answer": "Orenji juusu hitotsu to aisu koohii hitotsu to koora hitotsu",
+        "answerSub": "",
+        "audioText": "Orenji juusu hitotsu to aisu koohii hitotsu to koora hitotsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      },
+      {
+        "promptLabel": "הזמינו לפי הציור:",
+        "prompt": "🍔 המבורגר אחד + 🍟🍟 שני צ'יפס + 🫖 תה שחור אחד",
+        "answer": "Hanbaagaa hitotsu to poteto futatsu to koucha hitotsu",
+        "answerSub": "",
+        "audioText": "Hanbaagaa hitotsu to poteto futatsu to koucha hitotsu",
+        "inputHint": "כתבו את ההזמנה בתעתיק..."
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "number": "מטיילים 10",
+    "title": "אוכל: יש לכם…?",
+    "subtitle": "たべもの",
+    "emoji": "🍱",
+    "grammarPoints": [
+      {
+        "title": "arimasu = יש",
+        "content": "לדברים לא חיים, מוחשיים או לא מוחשיים.\nKore wa arimasu ka?‎ = האם יש את זה?\nNihon no biiru wa arimasu ka?‎ = האם יש בירה יפנית?",
+        "pattern": "N + はありますか？"
+      },
+      {
+        "title": "arimasen = אין",
+        "content": "Suimasen… kore wa arimasen = סליחה, אין את זה.",
+        "pattern": "N + はありません"
+      },
+      {
+        "title": "סוגי בשר",
+        "content": "מוסיפים niku אחרי החיה:\ngyuuniku = בקר\ntoriniku = עוף\nbutaniku = חזיר",
+        "pattern": "ぎゅうにく・とりにく・ぶたにく"
+      }
+    ],
+    "vocabulary": [
+      {
+        "japanese": "わしょく",
+        "romaji": "Washoku",
+        "hebrew": "אוכל יפני",
+        "emoji": "🍱",
+        "imageKeyword": "japanese food"
+      },
+      {
+        "japanese": "ようしょく",
+        "romaji": "Youshoku",
+        "hebrew": "אוכל מערבי",
+        "emoji": "🍔",
+        "imageKeyword": "western food"
+      },
+      {
+        "japanese": "とりにく",
+        "romaji": "Toriniku",
+        "hebrew": "בשר עוף",
+        "emoji": "🍗",
+        "imageKeyword": "chicken"
+      },
+      {
+        "japanese": "ぎゅうにく",
+        "romaji": "Gyuuniku",
+        "hebrew": "בשר בקר",
+        "emoji": "🥩",
+        "imageKeyword": "beef"
+      },
+      {
+        "japanese": "にゅうせいひん",
+        "romaji": "Nyuuseihin",
+        "hebrew": "מוצר חלב",
+        "emoji": "🧀",
+        "imageKeyword": "dairy"
+      },
+      {
+        "japanese": "やさい",
+        "romaji": "Yasai",
+        "hebrew": "ירקות",
+        "emoji": "🥦",
+        "imageKeyword": "vegetables"
+      },
+      {
+        "japanese": "くだもの",
+        "romaji": "Kudamono",
+        "hebrew": "פירות",
+        "emoji": "🍎",
+        "imageKeyword": "fruit"
+      },
+      {
+        "japanese": "こむぎこ",
+        "romaji": "Komugiko",
+        "hebrew": "קמח",
+        "emoji": "🌾",
+        "imageKeyword": "flour"
+      },
+      {
+        "japanese": "パン",
+        "romaji": "Pan",
+        "hebrew": "לחם",
+        "emoji": "🍞",
+        "imageKeyword": "bread"
+      },
+      {
+        "japanese": "サラダ",
+        "romaji": "Sarada",
+        "hebrew": "סלט",
+        "emoji": "🥗",
+        "imageKeyword": "salad"
+      },
+      {
+        "japanese": "パスタ",
+        "romaji": "Pasuta",
+        "hebrew": "פסטה",
+        "emoji": "🍝",
+        "imageKeyword": "pasta"
+      },
+      {
+        "japanese": "ピザ",
+        "romaji": "Piza",
+        "hebrew": "פיצה",
+        "emoji": "🍕",
+        "imageKeyword": "pizza"
+      },
+      {
+        "japanese": "おすし",
+        "romaji": "Osushi",
+        "hebrew": "סושי",
+        "emoji": "🍣",
+        "imageKeyword": "sushi"
+      },
+      {
+        "japanese": "うどん",
+        "romaji": "Udon",
+        "hebrew": "אטריות אודון",
+        "emoji": "🍜",
+        "imageKeyword": "udon"
+      },
+      {
+        "japanese": "おにぎり",
+        "romaji": "Onigiri",
+        "hebrew": "כדור אורז",
+        "emoji": "🍙",
+        "imageKeyword": "onigiri"
+      },
+      {
+        "japanese": "みそしる",
+        "romaji": "Misoshiru",
+        "hebrew": "מרק מיסו",
+        "emoji": "🥣",
+        "imageKeyword": "miso soup"
+      },
+      {
+        "japanese": "デザート",
+        "romaji": "Dezaato",
+        "hebrew": "קינוח",
+        "emoji": "🍰",
+        "imageKeyword": "dessert"
+      },
+      {
+        "japanese": "ぎゅうにゅう",
+        "romaji": "Gyuunyuu",
+        "hebrew": "חלב",
+        "emoji": "🥛",
+        "imageKeyword": "milk"
+      },
+      {
+        "japanese": "とうにゅう",
+        "romaji": "Tounyuu",
+        "hebrew": "חלב סויה",
+        "emoji": "🫘",
+        "imageKeyword": "soy milk"
+      },
+      {
+        "japanese": "にほんしゅ",
+        "romaji": "Nihonshu",
+        "hebrew": "סאקה (אלכוהול יפני)",
+        "emoji": "🍶",
+        "imageKeyword": "sake"
+      },
+      {
+        "japanese": "とりざら",
+        "romaji": "Torizara",
+        "hebrew": "צלחת חלוקה",
+        "emoji": "🍽️",
+        "imageKeyword": "small plate"
+      },
+      {
+        "japanese": "ナイフ",
+        "romaji": "Naifu",
+        "hebrew": "סכין",
+        "emoji": "🔪",
+        "imageKeyword": "knife"
+      }
+    ],
+    "examples": [
+      {
+        "romaji": "Nihon no biiru wa arimasu ka?",
+        "japanese": "にほんのビールはありますか？",
+        "hebrew": "האם יש בירה יפנית?"
+      },
+      {
+        "romaji": "Kore wa arimasu ka?",
+        "japanese": "これはありますか？",
+        "hebrew": "האם יש את זה?"
+      },
+      {
+        "romaji": "Suimasen, kore wa arimasen.",
+        "japanese": "すいません、これはありません。",
+        "hebrew": "סליחה, אין את זה."
+      },
+      {
+        "romaji": "Torizara wa arimasu ka?",
+        "japanese": "とりざらはありますか？",
+        "hebrew": "יש צלחת חלוקה?"
+      },
+      {
+        "romaji": "Komugiko arerugii desu.",
+        "japanese": "こむぎこアレルギーです。",
+        "hebrew": "יש לי אלרגיה לקמח."
+      },
+      {
+        "romaji": "Nyuuseihin ga taberaremasen.",
+        "japanese": "にゅうせいひんがたべられません。",
+        "hebrew": "אני לא יכול/ה לאכול מוצרי חלב."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "מה זה toriniku‏?",
+        "options": [
+          "בשר בקר",
+          "בשר עוף",
+          "בשר חזיר",
+          "דג"
+        ],
+        "correctIndex": 1,
+        "explanation": "tori = ציפור, niku = בשר"
+      },
+      {
+        "question": "איך שואלים אם יש ראמן?",
+        "options": [
+          "Raamen wa arimasu ka?",
+          "Raamen wa nan desu ka?",
+          "Raamen wa doko desu ka?",
+          "Raamen kudasai"
+        ],
+        "correctIndex": 0,
+        "explanation": "N + wa arimasu ka"
+      },
+      {
+        "question": "המלצר אומר arimasen. מה זה אומר?",
+        "options": [
+          "יש",
+          "מיד מגיע",
+          "כמה תרצו?",
+          "אין"
+        ],
+        "correctIndex": 3,
+        "explanation": "arimasen היא השלילה של arimasu"
+      },
+      {
+        "question": "מה זה washoku‏?",
+        "options": [
+          "אוכל מערבי",
+          "ארוחת בוקר",
+          "אוכל יפני",
+          "קינוח"
+        ],
+        "correctIndex": 2,
+        "explanation": "youshoku = אוכל מערבי"
+      },
+      {
+        "question": "יש לך אלרגיה לחלב. איזו מילה חשוב לזהות?",
+        "options": [
+          "Yasai",
+          "Nyuuseihin",
+          "Kudamono",
+          "Komugiko"
+        ],
+        "correctIndex": 1,
+        "explanation": "nyuuseihin = מוצרי חלב"
+      },
+      {
+        "question": "מה זה misoshiru‏?",
+        "options": [
+          "מרק מיסו",
+          "אטריות",
+          "כדור אורז",
+          "סאקה"
+        ],
+        "correctIndex": 0,
+        "explanation": "shiru = מרק"
+      }
+    ],
+    "videoUrl": "",
+    "practiceCards": [
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם יש לכם… קפה קר?",
+        "answer": "Aisu koohii wa arimasu ka?",
+        "answerSub": "",
+        "audioText": "Aisu koohii wa arimasu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם יש לכם… מיץ תפוזים?",
+        "answer": "Orenji juusu wa arimasu ka?",
+        "answerSub": "",
+        "audioText": "Orenji juusu wa arimasu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם יש לכם… קולה?",
+        "answer": "Koora wa arimasu ka?",
+        "answerSub": "",
+        "audioText": "Koora wa arimasu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם יש לכם… המבורגר?",
+        "answer": "Hanbaagaa wa arimasu ka?",
+        "answerSub": "",
+        "audioText": "Hanbaagaa wa arimasu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם יש לכם… ראמן?",
+        "answer": "Raamen wa arimasu ka?",
+        "answerSub": "",
+        "audioText": "Raamen wa arimasu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם יש לכם… סאקה יפני?",
+        "answer": "Nihonshu wa arimasu ka?",
+        "answerSub": "",
+        "audioText": "Nihonshu wa arimasu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם יש לכם… מאצ'ה יפנית?",
+        "answer": "Nihon no maccha wa arimasu ka?",
+        "answerSub": "",
+        "audioText": "Nihon no maccha wa arimasu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "סליחה, אין את זה.",
+        "answer": "Suimasen, kore wa arimasen.",
+        "answerSub": "",
+        "audioText": "Suimasen, kore wa arimasen",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "יש לי אלרגיה לקמח.",
+        "answer": "Komugiko arerugii desu.",
+        "answerSub": "",
+        "audioText": "Komugiko arerugii desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני לא יכול/ה לאכול בשר עוף.",
+        "answer": "Toriniku ga taberaremasen.",
+        "answerSub": "",
+        "audioText": "Toriniku ga taberaremasen",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "number": "מטיילים 11",
+    "title": "טעים, לא טעים",
+    "subtitle": "おいしくない",
+    "emoji": "👍",
+    "grammarPoints": [
+      {
+        "title": "תואר + desu",
+        "content": "Kore wa oishii desu = זה טעים\nNihon no raamen wa oishii desu = הראמן היפני טעים",
+        "pattern": "[נושא] は [תואר] です"
+      },
+      {
+        "title": "שלילה: kunai",
+        "content": "תואר שנגמר ב-i: מחליפים את ה-i ב-kunai.\noishii → oishikunai\nomoshiroi → omoshirokunai\nיוצא דופן: ii → yokunai",
+        "pattern": "い → くない"
+      },
+      {
+        "title": "kirei אחרת",
+        "content": "kirei (יפה, נקי) לא מתנהג כמו האחרים, למרות שהוא נגמר ב-i:\nkirei → kirei janai",
+        "pattern": "きれい → きれいじゃない"
+      }
+    ],
+    "vocabulary": [
+      {
+        "japanese": "おいしくない",
+        "romaji": "Oishikunai",
+        "hebrew": "לא טעים",
+        "emoji": "😖",
+        "imageKeyword": "not tasty"
+      },
+      {
+        "japanese": "かわいくない",
+        "romaji": "Kawaikunai",
+        "hebrew": "לא חמוד",
+        "emoji": "🙅",
+        "imageKeyword": "not cute"
+      },
+      {
+        "japanese": "すごい",
+        "romaji": "Sugoi",
+        "hebrew": "מדהים",
+        "emoji": "🤩",
+        "imageKeyword": "amazing"
+      },
+      {
+        "japanese": "すごくない",
+        "romaji": "Sugokunai",
+        "hebrew": "לא מדהים",
+        "emoji": "😐",
+        "imageKeyword": "not amazing"
+      },
+      {
+        "japanese": "おもしろい",
+        "romaji": "Omoshiroi",
+        "hebrew": "מעניין",
+        "emoji": "📖",
+        "imageKeyword": "interesting"
+      },
+      {
+        "japanese": "おもしろくない",
+        "romaji": "Omoshirokunai",
+        "hebrew": "לא מעניין",
+        "emoji": "🥱",
+        "imageKeyword": "boring"
+      },
+      {
+        "japanese": "いい",
+        "romaji": "Ii",
+        "hebrew": "טוב",
+        "emoji": "👍",
+        "imageKeyword": "good"
+      },
+      {
+        "japanese": "よくない",
+        "romaji": "Yokunai",
+        "hebrew": "לא טוב",
+        "emoji": "👎",
+        "imageKeyword": "bad"
+      },
+      {
+        "japanese": "きれい",
+        "romaji": "Kirei",
+        "hebrew": "יפה / נקי",
+        "emoji": "✨",
+        "imageKeyword": "clean"
+      },
+      {
+        "japanese": "きれいじゃない",
+        "romaji": "Kirei janai",
+        "hebrew": "לא יפה / לא נקי",
+        "emoji": "🧹",
+        "imageKeyword": "dirty"
+      },
+      {
+        "japanese": "おおきくない",
+        "romaji": "Ookikunai",
+        "hebrew": "לא גדול",
+        "emoji": "🤏",
+        "imageKeyword": "not big"
+      },
+      {
+        "japanese": "ちいさくない",
+        "romaji": "Chiisakunai",
+        "hebrew": "לא קטן",
+        "emoji": "🐘",
+        "imageKeyword": "not small"
+      },
+      {
+        "japanese": "あつくない",
+        "romaji": "Atsukunai",
+        "hebrew": "לא חם",
+        "emoji": "🌤️",
+        "imageKeyword": "not hot"
+      },
+      {
+        "japanese": "さむくない",
+        "romaji": "Samukunai",
+        "hebrew": "לא קר",
+        "emoji": "🧥",
+        "imageKeyword": "not cold"
+      },
+      {
+        "japanese": "ちかくない",
+        "romaji": "Chikakunai",
+        "hebrew": "לא קרוב",
+        "emoji": "🛣️",
+        "imageKeyword": "not near"
+      },
+      {
+        "japanese": "とおくない",
+        "romaji": "Tookunai",
+        "hebrew": "לא רחוק",
+        "emoji": "🚶",
+        "imageKeyword": "not far"
+      }
+    ],
+    "examples": [
+      {
+        "romaji": "Kore wa oishii desu.",
+        "japanese": "これはおいしいです。",
+        "hebrew": "זה טעים."
+      },
+      {
+        "romaji": "Kore wa oishikunai desu.",
+        "japanese": "これはおいしくないです。",
+        "hebrew": "זה לא טעים."
+      },
+      {
+        "romaji": "Nihon no raamen wa oishii desu.",
+        "japanese": "にほんのラーメンはおいしいです。",
+        "hebrew": "הראמן היפני טעים."
+      },
+      {
+        "romaji": "Yunikuro no kaban wa kirei desu.",
+        "japanese": "ユニクロのかばんはきれいです。",
+        "hebrew": "התיק של יוניקלו יפה."
+      },
+      {
+        "romaji": "Shinjuku no hoteru wa ii desu.",
+        "japanese": "しんじゅくのホテルはいいです。",
+        "hebrew": "המלון בשינג'וקו טוב."
+      },
+      {
+        "romaji": "Shibuya no hoteru wa yokunai desu.",
+        "japanese": "しぶやのホテルはよくないです。",
+        "hebrew": "המלון בשיבויה לא טוב."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "מה השלילה של ii‏?",
+        "options": [
+          "Iikunai",
+          "Yokunai",
+          "Ii janai",
+          "Inai"
+        ],
+        "correctIndex": 1,
+        "explanation": "ii הוא יוצא דופן: yokunai"
+      },
+      {
+        "question": "מה השלילה של kirei‏?",
+        "options": [
+          "Kirei janai",
+          "Kireikunai",
+          "Kirekunai",
+          "Kirei masen"
+        ],
+        "correctIndex": 0,
+        "explanation": "kirei מקבל janai, לא kunai"
+      },
+      {
+        "question": "מה פירוש Omoshirokunai desu‏?",
+        "options": [
+          "מעניין",
+          "לא מדהים",
+          "לא יפה",
+          "לא מעניין"
+        ],
+        "correctIndex": 3,
+        "explanation": "omoshiroi = מעניין"
+      },
+      {
+        "question": "איך אומרים \"לא רחוק\"?",
+        "options": [
+          "Chikakunai",
+          "Tooi",
+          "Tookunai",
+          "Ookikunai"
+        ],
+        "correctIndex": 2,
+        "explanation": "tooi = רחוק, tookunai = לא רחוק"
+      },
+      {
+        "question": "איך אומרים \"לא קר\" על מזג האוויר?",
+        "options": [
+          "Atsukunai",
+          "Samukunai",
+          "Samui",
+          "Sugokunai"
+        ],
+        "correctIndex": 1,
+        "explanation": "samui = קר"
+      },
+      {
+        "question": "מה פירוש Shinjuku no hoteru wa ii desu‏?",
+        "options": [
+          "המלון בשינג'וקו טוב",
+          "המלון בשינג'וקו לא טוב",
+          "יש מלון בשינג'וקו",
+          "איפה המלון בשינג'וקו?"
+        ],
+        "correctIndex": 0,
+        "explanation": "no מחבר את המקום למלון"
+      }
+    ],
+    "videoUrl": "",
+    "practiceCards": [
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זה טוב.",
+        "answer": "Kore wa ii desu.",
+        "answerSub": "",
+        "audioText": "Kore wa ii desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זה לא טוב.",
+        "answer": "Kore wa yokunai desu.",
+        "answerSub": "",
+        "audioText": "Kore wa yokunai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "שיבויה נקייה.",
+        "answer": "Shibuya wa kirei desu.",
+        "answerSub": "",
+        "audioText": "Shibuya wa kirei desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "שינג'וקו לא נקייה.",
+        "answer": "Shinjuku wa kirei janai desu.",
+        "answerSub": "",
+        "audioText": "Shinjuku wa kirei janai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "יפנים מעניינים.",
+        "answer": "Nihon jin wa omoshiroi desu.",
+        "answerSub": "",
+        "audioText": "Nihon jin wa omoshiroi desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "מר סוזוקי לא מעניין.",
+        "answer": "Suzuki san wa omoshirokunai desu.",
+        "answerSub": "",
+        "audioText": "Suzuki san wa omoshirokunai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "החולצה של GU חמודה.",
+        "answer": "Jii yuu no shatsu wa kawaii desu.",
+        "answerSub": "",
+        "audioText": "Jii yuu no shatsu wa kawaii desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "המכנס של יוניקלו לא חמוד.",
+        "answer": "Yunikuro no zubon wa kawaikunai desu.",
+        "answerSub": "",
+        "audioText": "Yunikuro no zubon wa kawaikunai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Oishii (טעים)",
+        "answer": "Oishikunai",
+        "answerSub": "",
+        "audioText": "Oishikunai",
+        "inputHint": "כתבו את צורת השלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Sugoi (מדהים)",
+        "answer": "Sugokunai",
+        "answerSub": "",
+        "audioText": "Sugokunai",
+        "inputHint": "כתבו את צורת השלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Ookii (גדול)",
+        "answer": "Ookikunai",
+        "answerSub": "",
+        "audioText": "Ookikunai",
+        "inputHint": "כתבו את צורת השלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Chiisai (קטן)",
+        "answer": "Chiisakunai",
+        "answerSub": "",
+        "audioText": "Chiisakunai",
+        "inputHint": "כתבו את צורת השלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Atsui (חם)",
+        "answer": "Atsukunai",
+        "answerSub": "",
+        "audioText": "Atsukunai",
+        "inputHint": "כתבו את צורת השלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Samui (קר)",
+        "answer": "Samukunai",
+        "answerSub": "",
+        "audioText": "Samukunai",
+        "inputHint": "כתבו את צורת השלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Chikai (קרוב)",
+        "answer": "Chikakunai",
+        "answerSub": "",
+        "audioText": "Chikakunai",
+        "inputHint": "כתבו את צורת השלילה..."
+      },
+      {
+        "promptLabel": "הפכו לשלילה:",
+        "prompt": "Tooi (רחוק)",
+        "answer": "Tookunai",
+        "answerSub": "",
+        "audioText": "Tookunai",
+        "inputHint": "כתבו את צורת השלילה..."
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "number": "מטיילים 12",
+    "title": "במה עובדים?",
+    "subtitle": "しょくぎょう",
+    "emoji": "💼",
+    "grammarPoints": [
+      {
+        "title": "להגיד במה עובדים",
+        "content": "Watashi wa + מקצוע + desu.\nWatashi wa kangoshi desu = אני אח/ות (בבית חולים)",
+        "pattern": "わたしは [מקצוע] です"
+      },
+      {
+        "title": "אני עובד/ת ב…",
+        "content": "מקום + de hataraite imasu.\nGuuguru de hataraite imasu = אני עובד/ת בגוגל\nHataraite imasen = אני לא עובד/ת",
+        "pattern": "[מקום] で はたらいています"
+      },
+      {
+        "title": "מתכנת/ת של…",
+        "content": "no מחבר את מקום העבודה למקצוע:\nWatashi wa Guuguru no puroguramaa desu = אני מתכנת/ת בגוגל",
+        "pattern": "[חברה] の [מקצוע]"
+      }
+    ],
+    "vocabulary": [
+      {
+        "japanese": "かいしゃいん",
+        "romaji": "Kaishain",
+        "hebrew": "עובד/ת חברה",
+        "emoji": "🏢",
+        "imageKeyword": "office worker"
+      },
+      {
+        "japanese": "フリーランサー",
+        "romaji": "Furii ransaa",
+        "hebrew": "פרילנסר/ית",
+        "emoji": "💻",
+        "imageKeyword": "freelancer"
+      },
+      {
+        "japanese": "アルバイト",
+        "romaji": "Arubaito",
+        "hebrew": "עובד/ת בעבודה זמנית",
+        "emoji": "🧋",
+        "imageKeyword": "part time"
+      },
+      {
+        "japanese": "がくせい",
+        "romaji": "Gakusei",
+        "hebrew": "תלמיד/ה, סטודנט/ית",
+        "emoji": "🎓",
+        "imageKeyword": "student"
+      },
+      {
+        "japanese": "じえいぎょう",
+        "romaji": "Jieigyou",
+        "hebrew": "עצמאי/ת",
+        "emoji": "💼",
+        "imageKeyword": "self employed"
+      },
+      {
+        "japanese": "べんごし",
+        "romaji": "Bengoshi",
+        "hebrew": "עורך/ת דין",
+        "emoji": "⚖️",
+        "imageKeyword": "lawyer"
+      },
+      {
+        "japanese": "かんごし",
+        "romaji": "Kangoshi",
+        "hebrew": "אח/ות",
+        "emoji": "🩺",
+        "imageKeyword": "nurse"
+      },
+      {
+        "japanese": "こうむいん",
+        "romaji": "Koumuin",
+        "hebrew": "עובד/ת ציבור",
+        "emoji": "🏛️",
+        "imageKeyword": "public servant"
+      },
+      {
+        "japanese": "いしゃ",
+        "romaji": "Isha",
+        "hebrew": "רופא/ה",
+        "emoji": "👩‍⚕️",
+        "imageKeyword": "doctor"
+      },
+      {
+        "japanese": "コック",
+        "romaji": "Kokku",
+        "hebrew": "שף",
+        "emoji": "👨‍🍳",
+        "imageKeyword": "chef"
+      },
+      {
+        "japanese": "びようし",
+        "romaji": "Biyoushi",
+        "hebrew": "ספר/ית",
+        "emoji": "💇",
+        "imageKeyword": "hairdresser"
+      },
+      {
+        "japanese": "はたらいていません",
+        "romaji": "Hataraite imasen",
+        "hebrew": "לא עובד/ת",
+        "emoji": "🌴",
+        "imageKeyword": "not working"
+      }
+    ],
+    "examples": [
+      {
+        "romaji": "Watashi wa jieigyou desu.",
+        "japanese": "わたしはじえいぎょうです。",
+        "hebrew": "אני עצמאי/ת."
+      },
+      {
+        "romaji": "Watashi wa kaishain desu.",
+        "japanese": "わたしはかいしゃいんです。",
+        "hebrew": "אני עובד/ת חברה."
+      },
+      {
+        "romaji": "Hoteru de hataraite imasu.",
+        "japanese": "ホテルではたらいています。",
+        "hebrew": "אני עובד/ת במלון."
+      },
+      {
+        "romaji": "Watashi wa hataraite imasen.",
+        "japanese": "わたしははたらいていません。",
+        "hebrew": "אני לא עובד/ת."
+      },
+      {
+        "romaji": "Watashi wa Guuguru no puroguramaa desu.",
+        "japanese": "わたしはグーグルのプログラマーです。",
+        "hebrew": "אני מתכנת/ת בגוגל."
+      },
+      {
+        "romaji": "Anata wa isha desu ka?",
+        "japanese": "あなたはいしゃですか？",
+        "hebrew": "האם אתה רופא?"
+      }
+    ],
+    "exercises": [
+      {
+        "question": "מה זה jieigyou‏?",
+        "options": [
+          "פרילנסר/ית",
+          "עצמאי/ת",
+          "עובד/ת ציבור",
+          "סטודנט/ית"
+        ],
+        "correctIndex": 1,
+        "explanation": "פרילנסר = furii ransaa"
+      },
+      {
+        "question": "איך אומרים \"אני עובד/ת במלון\"?",
+        "options": [
+          "Hoteru de hataraite imasu",
+          "Hoteru ni ikimasu",
+          "Hoteru wa arimasu",
+          "Hoteru no hataraite desu"
+        ],
+        "correctIndex": 0,
+        "explanation": "de מסמן את המקום שבו עושים משהו"
+      },
+      {
+        "question": "מה זה bengoshi‏?",
+        "options": [
+          "אח/ות",
+          "רופא/ה",
+          "ספר/ית",
+          "עורך/ת דין"
+        ],
+        "correctIndex": 3,
+        "explanation": "kangoshi = אח/ות"
+      },
+      {
+        "question": "מה פירוש Hataraite imasen‏?",
+        "options": [
+          "עובד/ת הרבה",
+          "מחפש/ת עבודה",
+          "לא עובד/ת",
+          "עובד/ת במשרד"
+        ],
+        "correctIndex": 2,
+        "explanation": "masen = שלילה"
+      },
+      {
+        "question": "איך אומרים \"מורה ליוגה\"?",
+        "options": [
+          "Sensei no yoga",
+          "Yoga no sensei",
+          "Yoga wa sensei",
+          "Yoga de sensei"
+        ],
+        "correctIndex": 1,
+        "explanation": "הסדר הפוך מעברית"
+      },
+      {
+        "question": "מה זה arubaito‏?",
+        "options": [
+          "עבודה זמנית",
+          "משרה קבועה",
+          "חופשה",
+          "ראיון עבודה"
+        ],
+        "correctIndex": 0,
+        "explanation": "מילה שהגיעה מגרמנית"
+      }
+    ],
+    "videoUrl": "",
+    "practiceCards": [
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני מורה ליוגה.",
+        "answer": "Watashi wa yoga no sensei desu.",
+        "answerSub": "",
+        "audioText": "Watashi wa yoga no sensei desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני מתכנת/ת של אמזון.",
+        "answer": "Watashi wa Amazon no puroguramaa desu.",
+        "answerSub": "",
+        "audioText": "Watashi wa Amazon no puroguramaa desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "טאנקה הוא מהנדס של פייסבוק.",
+        "answer": "Tanaka san wa Feisubukku no enjinia desu.",
+        "answerSub": "",
+        "audioText": "Tanaka san wa Feisubukku no enjinia desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "זה קפה יפני.",
+        "answer": "Kore wa Nihon no koohii desu.",
+        "answerSub": "",
+        "audioText": "Kore wa Nihon no koohii desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם סוזוקי הוא מנהל של יוקו?",
+        "answer": "Suzuki san wa Yoko san no maneejaa desu ka?",
+        "answerSub": "",
+        "audioText": "Suzuki san wa Yoko san no maneejaa desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "האם זו חולצה של יוניקלו?",
+        "answer": "Kore wa Yunikuro no shatsu desu ka?",
+        "answerSub": "",
+        "audioText": "Kore wa Yunikuro no shatsu desu ka",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני עצמאי/ת.",
+        "answer": "Watashi wa jieigyou desu.",
+        "answerSub": "",
+        "audioText": "Watashi wa jieigyou desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני אח/ות (בבית חולים).",
+        "answer": "Watashi wa kangoshi desu.",
+        "answerSub": "",
+        "audioText": "Watashi wa kangoshi desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני עורך/ת דין.",
+        "answer": "Watashi wa bengoshi desu.",
+        "answerSub": "",
+        "audioText": "Watashi wa bengoshi desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני עובד/ת במסעדה.",
+        "answer": "Resutoran de hataraite imasu.",
+        "answerSub": "",
+        "audioText": "Resutoran de hataraite imasu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "תרגמו לרומאג'י:",
+        "prompt": "אני לא עובד/ת.",
+        "answer": "Watashi wa hataraite imasen.",
+        "answerSub": "",
+        "audioText": "Watashi wa hataraite imasen",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "number": "מטיילים 13",
+    "title": "מדינות ושפות",
+    "subtitle": "くに",
+    "emoji": "🌍",
+    "grammarPoints": [
+      {
+        "title": "jin = איש/אישה מ…",
+        "content": "מדינה + jin.\nIsuraeru jin = ישראלי/ת\nIndo jin = הודי/ת",
+        "pattern": "[מדינה] + じん"
+      },
+      {
+        "title": "go = שפת…",
+        "content": "מדינה + go.\nNihongo = יפנית\nFuransugo = צרפתית\nיוצאות דופן: Eigo = אנגלית, Heburaigo = עברית",
+        "pattern": "[מדינה] + ご"
+      },
+      {
+        "title": "הצגה עצמית מלאה",
+        "content": "Hajimemashite.\nWatashi wa [שם] desu.\nIsuraeru jin desu.\n[מקצוע] desu.\nYoroshiku onegaishimasu.",
+        "pattern": "よろしくおねがいします"
+      }
+    ],
+    "vocabulary": [
+      {
+        "japanese": "イスラエル",
+        "romaji": "Isuraeru",
+        "hebrew": "ישראל",
+        "emoji": "🇮🇱",
+        "imageKeyword": "israel"
+      },
+      {
+        "japanese": "にほん",
+        "romaji": "Nihon",
+        "hebrew": "יפן",
+        "emoji": "🇯🇵",
+        "imageKeyword": "japan"
+      },
+      {
+        "japanese": "アメリカ",
+        "romaji": "Amerika",
+        "hebrew": "ארה\"ב",
+        "emoji": "🇺🇸",
+        "imageKeyword": "usa"
+      },
+      {
+        "japanese": "イギリス",
+        "romaji": "Igirisu",
+        "hebrew": "אנגליה",
+        "emoji": "🇬🇧",
+        "imageKeyword": "england"
+      },
+      {
+        "japanese": "インド",
+        "romaji": "Indo",
+        "hebrew": "הודו",
+        "emoji": "🇮🇳",
+        "imageKeyword": "india"
+      },
+      {
+        "japanese": "フランス",
+        "romaji": "Furansu",
+        "hebrew": "צרפת",
+        "emoji": "🇫🇷",
+        "imageKeyword": "france"
+      },
+      {
+        "japanese": "かんこく",
+        "romaji": "Kankoku",
+        "hebrew": "קוריאה",
+        "emoji": "🇰🇷",
+        "imageKeyword": "korea"
+      },
+      {
+        "japanese": "ちゅうごく",
+        "romaji": "Chuugoku",
+        "hebrew": "סין",
+        "emoji": "🇨🇳",
+        "imageKeyword": "china"
+      },
+      {
+        "japanese": "ロシア",
+        "romaji": "Roshia",
+        "hebrew": "רוסיה",
+        "emoji": "🇷🇺",
+        "imageKeyword": "russia"
+      },
+      {
+        "japanese": "がいこく",
+        "romaji": "Gaikoku",
+        "hebrew": "חו\"ל (מחוץ ליפן)",
+        "emoji": "🌐",
+        "imageKeyword": "abroad"
+      },
+      {
+        "japanese": "ヘブライご",
+        "romaji": "Heburaigo",
+        "hebrew": "עברית",
+        "emoji": "🗣️",
+        "imageKeyword": "hebrew"
+      },
+      {
+        "japanese": "えいご",
+        "romaji": "Eigo",
+        "hebrew": "אנגלית",
+        "emoji": "💬",
+        "imageKeyword": "english"
+      }
+    ],
+    "examples": [
+      {
+        "romaji": "Isuraeru jin desu.",
+        "japanese": "イスラエルじんです。",
+        "hebrew": "אני ישראלי/ת."
+      },
+      {
+        "romaji": "Heburaigo no sensei desu.",
+        "japanese": "ヘブライごのせんせいです。",
+        "hebrew": "אני מורה לעברית."
+      },
+      {
+        "romaji": "Eigo wo hanashimasu.",
+        "japanese": "えいごをはなします。",
+        "hebrew": "אני מדבר/ת אנגלית."
+      },
+      {
+        "romaji": "Anata wa nani jin desu ka?",
+        "japanese": "あなたはなにじんですか？",
+        "hebrew": "מאיזו ארץ אתה?"
+      },
+      {
+        "romaji": "Maria san wa Nihon jin janai desu.",
+        "japanese": "マリアさんはにほんじんじゃないです。",
+        "hebrew": "מריה לא יפנית."
+      },
+      {
+        "romaji": "Bobu san wa Indo jin desu.",
+        "japanese": "ボブさんはインドじんです。",
+        "hebrew": "בוב הודי."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "מה זה Igirisu‏?",
+        "options": [
+          "ישראל",
+          "אנגליה",
+          "הודו",
+          "איטליה"
+        ],
+        "correctIndex": 1,
+        "explanation": "Igirisu = אנגליה"
+      },
+      {
+        "question": "מה זה Heburaigo‏?",
+        "options": [
+          "עברית",
+          "אנגלית",
+          "ישראלי/ת",
+          "יפנית"
+        ],
+        "correctIndex": 0,
+        "explanation": "go = שפה"
+      },
+      {
+        "question": "איך אומרים \"הודי/ת\"?",
+        "options": [
+          "Indo go",
+          "Indo san",
+          "Indo no",
+          "Indo jin"
+        ],
+        "correctIndex": 3,
+        "explanation": "jin = אדם ממוצא"
+      },
+      {
+        "question": "מה זה gaikoku‏?",
+        "options": [
+          "קוריאה",
+          "סין",
+          "חו\"ל",
+          "עיר"
+        ],
+        "correctIndex": 2,
+        "explanation": "מנקודת מבט יפנית: מחוץ ליפן"
+      },
+      {
+        "question": "איך אומרים \"אנגלית\"?",
+        "options": [
+          "Igirisugo",
+          "Eigo",
+          "Amerikago",
+          "Igirisu jin"
+        ],
+        "correctIndex": 1,
+        "explanation": "יוצא דופן, לא לפי שם המדינה"
+      },
+      {
+        "question": "מה פירוש Kimu san wa Furansu jin janai desu‏?",
+        "options": [
+          "קים לא מצרפת",
+          "קים מצרפת",
+          "קים לא מדבר/ת צרפתית",
+          "האם קים מצרפת?"
+        ],
+        "correctIndex": 0,
+        "explanation": "janai desu = שלילה"
+      }
+    ],
+    "videoUrl": "",
+    "practiceCards": [
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇫🇷 Maria",
+        "answer": "Maria san wa Furansu jin desu.",
+        "answerSub": "",
+        "audioText": "Maria san wa Furansu jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇯🇵 Tanaka",
+        "answer": "Tanaka san wa Nihon jin desu.",
+        "answerSub": "",
+        "audioText": "Tanaka san wa Nihon jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇺🇸 Tom",
+        "answer": "Tomu san wa Amerika jin desu.",
+        "answerSub": "",
+        "audioText": "Tomu san wa Amerika jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇮🇳 Bob",
+        "answer": "Bobu san wa Indo jin desu.",
+        "answerSub": "",
+        "audioText": "Bobu san wa Indo jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇬🇧 Anna",
+        "answer": "Anna san wa Igirisu jin desu.",
+        "answerSub": "",
+        "audioText": "Anna san wa Igirisu jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇨🇳 Wang",
+        "answer": "Wan san wa Chuugoku jin desu.",
+        "answerSub": "",
+        "audioText": "Wan san wa Chuugoku jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הרכיבו משפט לפי הדגל:",
+        "prompt": "🇰🇷 Kim",
+        "answer": "Kimu san wa Kankoku jin desu.",
+        "answerSub": "",
+        "audioText": "Kimu san wa Kankoku jin desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הדגל מחוק. אמרו מה הם לא:",
+        "prompt": "❌🇯🇵 Maria",
+        "answer": "Maria san wa Nihon jin janai desu.",
+        "answerSub": "",
+        "audioText": "Maria san wa Nihon jin janai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הדגל מחוק. אמרו מה הם לא:",
+        "prompt": "❌🇺🇸 Tanaka",
+        "answer": "Tanaka san wa Amerika jin janai desu.",
+        "answerSub": "",
+        "audioText": "Tanaka san wa Amerika jin janai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הדגל מחוק. אמרו מה הם לא:",
+        "prompt": "❌🇮🇳 Tom",
+        "answer": "Tomu san wa Indo jin janai desu.",
+        "answerSub": "",
+        "audioText": "Tomu san wa Indo jin janai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הדגל מחוק. אמרו מה הם לא:",
+        "prompt": "❌🇬🇧 Bob",
+        "answer": "Bobu san wa Igirisu jin janai desu.",
+        "answerSub": "",
+        "audioText": "Bobu san wa Igirisu jin janai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הדגל מחוק. אמרו מה הם לא:",
+        "prompt": "❌🇨🇳 Anna",
+        "answer": "Anna san wa Chuugoku jin janai desu.",
+        "answerSub": "",
+        "audioText": "Anna san wa Chuugoku jin janai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הדגל מחוק. אמרו מה הם לא:",
+        "prompt": "❌🇰🇷 Wang",
+        "answer": "Wan san wa Kankoku jin janai desu.",
+        "answerSub": "",
+        "audioText": "Wan san wa Kankoku jin janai desu",
+        "inputHint": "כתבו את המשפט בתעתיק..."
+      },
+      {
+        "promptLabel": "הדגל מחוק. אמרו מה הם לא:",
+        "prompt": "❌🇫🇷 Kim",
+        "answer": "Kimu san wa Furansu jin janai desu.",
+        "answerSub": "",
+        "audioText": "Kimu san wa Furansu jin janai desu",
         "inputHint": "כתבו את המשפט בתעתיק..."
       }
     ]
