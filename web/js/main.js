@@ -23,12 +23,15 @@ import { Learn }         from "./screens/learn.js";
 import { Media }         from "./screens/media.js";
 import { Profile }       from "./screens/profile.js";
 import { LessonJourney } from "./screens/lesson-journey.js";
+import { Review }        from "./screens/review.js";
+import { learnLexicon }  from "./japanese.js";
 
 const SCREEN_MAP = {
   "learn":          Learn,
   "media":          Media,
   "profile":        Profile,
   "lesson-journey": LessonJourney,
+  "review":         Review,
 };
 
 async function loadJSON(url) {
@@ -270,15 +273,18 @@ function showError(host, message) {
   const navHost = document.getElementById("bottom-nav");
 
   // Parallel fetch — these are independent
-  const [lessons, workbook] = await Promise.all([
+  const [lessons, workbook, dialogues] = await Promise.all([
     loadJSON("data/lessons.json"),
     loadJSON("data/workbook.json"),
+    loadJSON("data/dialogues.json"),
   ]);
 
   if (!lessons) {
     showError(host, "lessons.json לא נטען");
     return;
   }
+
+  learnLexicon(lessons);
 
   // NOTE: Android's ProgressManager.recordActivity() is only invoked from
   // LessonJourneyActivity.onQuizComplete() after a passing score (>=80%).
@@ -291,6 +297,7 @@ function showError(host, message) {
     store,
     speaker,
     lessons,
+    dialogues: dialogues || {},
     workbook: workbook || { pageTexts: {}, lessonForPage: {}, lessonTitles: {}, interactiveExercises: [] },
   };
 

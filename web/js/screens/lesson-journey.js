@@ -1,11 +1,12 @@
 // lesson-journey.js — 1:1 port of LessonJourneyActivity.kt.
 //
-// The Activity walks the user through a lesson in 6 sequential steps:
+// The Activity walks the user through a lesson in sequential steps (SPEAK and TALK are web additions):
 //
-//   INTRO → TEACH → VOCAB → PRACTICE → QUIZ → COMPLETE
+//   INTRO → TEACH → VOCAB → PRACTICE → SPEAK → (TALK) → QUIZ → COMPLETE
 //
 // VOCAB is skipped if `lesson.vocabulary.length === 0`.
 // PRACTICE is skipped if `lesson.practiceCards.length === 0`.
+// TALK exists only for lessons with a dialogue in data/dialogues.json.
 // COMPLETE is reached only on quiz score >= 80%; otherwise the QUIZ step shows
 // a retry card that resets the quiz.
 //
@@ -24,6 +25,8 @@ import { Intro }    from "./journey/intro.js";
 import { Teach }    from "./journey/teach.js";
 import { Vocab }    from "./journey/vocab.js";
 import { Practice } from "./journey/practice.js";
+import { Speak }    from "./journey/speak.js";
+import { Talk }     from "./journey/talk.js";
 import { Quiz }     from "./journey/quiz.js";
 import { Complete } from "./journey/complete.js";
 
@@ -32,14 +35,16 @@ import { Complete } from "./journey/complete.js";
 // LessonJourneyActivity.kt:33 and showStep() at :128–158.
 // ─────────────────────────────────────────────────────────────
 
-const STEPS = ["intro", "teach", "vocab", "practice", "quiz", "complete"];
+const STEPS = ["intro", "teach", "vocab", "practice", "speak", "talk", "quiz", "complete"];
 
 // LessonJourneyActivity.kt:133–140 — progress bar % per step
 const PROGRESS = {
   intro:    0,
   teach:    15,
   vocab:    40,
-  practice: 60,
+  practice: 55,
+  speak:    65,
+  talk:     75,
   quiz:     80,
   complete: 100,
 };
@@ -51,6 +56,8 @@ function titleFor(step, lesson) {
     case "teach":    return "למד";
     case "vocab":    return "מילים חדשות";
     case "practice": return "תרגל";
+    case "speak":    return "דיבור";
+    case "talk":     return "שיחה";
     case "quiz":     return "חידון";
     case "complete": return "הושלם! 🎉";
   }
@@ -59,7 +66,7 @@ function titleFor(step, lesson) {
 
 // LessonJourneyActivity.kt:160–191 — the rules that decide which step comes
 // next, including the skip-empty-vocab and skip-empty-practice conditions.
-function nextOf(step, lesson) {
+function nextOf(step, lesson, hasTalk) {
   switch (step) {
     case "intro":
       return "teach";
@@ -68,6 +75,10 @@ function nextOf(step, lesson) {
     case "vocab":
       return "practice";
     case "practice":
+      return "speak";
+    case "speak":
+      return hasTalk ? "talk" : "quiz";
+    case "talk":
       return "quiz";
     case "quiz":
       return "complete";
@@ -86,6 +97,8 @@ const RENDERERS = {
   teach:    Teach,
   vocab:    Vocab,
   practice: Practice,
+  speak:    Speak,
+  talk:     Talk,
   quiz:     Quiz,
   complete: Complete,
 };
@@ -104,9 +117,12 @@ export function LessonJourney({ host, ctx, params }) {
     return;
   }
 
+  const hasTalk = !!ctx.dialogues[lessonId];
+
   // Resolve initial step from the URL (e.g. #/lesson/3/teach), defaulting to
   // INTRO if the URL is just #/lesson/:id or names an unknown step.
   let currentStep = STEPS.includes(params.step) ? params.step : "intro";
+  if (currentStep === "talk" && !hasTalk) currentStep = "speak";
 
   // Disposer registry — step renderers can register cleanup (e.g. clearing
   // a timer, destroying a video iframe). Called before the next render.
@@ -180,6 +196,10 @@ export function LessonJourney({ host, ctx, params }) {
   );
 
   mount(host, root);
+
+  // Leaving by the browser's back button skips goto(); clean up there too so
+  // the microphone and voice stop with the screen.
+  window.addEventListener("hashchange", flushDisposers, { once: true });
 
   // ───── Journey controller — passed to each step renderer ─────
 
@@ -269,7 +289,7 @@ export function LessonJourney({ host, ctx, params }) {
       const handled = journey.onContinueOverride();
       if (handled === true) return;
     }
-    const nxt = nextOf(currentStep, lesson);
+    const nxt = nextOf(currentStep, lesson, hasTalk);
     goto(nxt);
   }
 
@@ -284,7 +304,9 @@ export function LessonJourney({ host, ctx, params }) {
       case "teach":    return goto("intro");
       case "vocab":    return goto("teach");
       case "practice": return goto(lesson.vocabulary && lesson.vocabulary.length > 0 ? "vocab" : "teach");
-      case "quiz":     return goto("practice");
+      case "speak":    return goto("practice");
+      case "talk":     return goto("speak");
+      case "quiz":     return goto(hasTalk ? "talk" : "speak");
       case "complete": return router.go("#/learn");
     }
   }

@@ -12,11 +12,12 @@ const KEY_CHALLENGE_HIGH  = NS + "challenge_high_score";    // int
 const KEY_XP              = NS + "total_xp";                // int
 const KEY_STREAK          = NS + "streak_count";            // int
 const KEY_LAST_DAY        = NS + "last_activity_day";       // int (epoch days)
+const KEY_SPEAKING        = NS + "speaking_review";         // see review.js
 const KEY_PROFILE_NAME    = NS + "profile_name";            // string
 const KEY_PROFILE_PHOTO   = NS + "profile_photo";           // dataURL
 
-// Display total — matches ProgressManager.getTotalLessons()
-export const TOTAL_LESSONS = 17;
+// Display total — the 17 course lessons plus the 6 travel units
+export const TOTAL_LESSONS = 23;
 
 // ---------- low-level helpers ----------
 function read(key, fallback = null) {
@@ -81,9 +82,14 @@ export function addXP(amount) {
 export function getStreak() { return readInt(KEY_STREAK, 0); }
 
 // Equivalent of ProgressManager.recordActivity().
-// epochDay = floor(Date.now() / 86_400_000) in UTC.
+// Days are counted in local time, so practising at 01:00 in Israel belongs to
+// the new day rather than to the UTC one.
+export function localDay(now = new Date()) {
+  return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+}
+
 export function recordActivity() {
-  const today = Math.floor(Date.now() / 86400000);
+  const today = localDay();
   const last  = readInt(KEY_LAST_DAY, -1);
   const cur   = getStreak();
   let next;
@@ -125,7 +131,7 @@ export function setProfilePhoto(dataUrl) {
 
 // ---------- Reset ----------
 export function resetProgress() {
-  for (const k of [KEY_COMPLETED, KEY_CHALLENGE_HIGH, KEY_XP, KEY_STREAK, KEY_LAST_DAY]) {
+  for (const k of [KEY_COMPLETED, KEY_CHALLENGE_HIGH, KEY_XP, KEY_STREAK, KEY_LAST_DAY, KEY_SPEAKING]) {
     try { localStorage.removeItem(k); } catch {}
   }
 }

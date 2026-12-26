@@ -6,12 +6,13 @@
 //   #/profile                   (Profile tab)
 //   #/lesson/:id                (LessonJourney — starts at INTRO step)
 //   #/lesson/:id/:step          (LessonJourney — jumps to step
-//                                intro|teach|vocab|practice|quiz|complete)
+//                                intro|teach|vocab|practice|speak|talk|quiz|complete)
+//   #/review                    (daily speaking review)
 //
 // Anything else falls back to #/learn — the APK doesn't expose standalone
 // game/practice screens through the UI, so neither does the web.
 
-const VALID_STEPS = new Set(["intro", "teach", "vocab", "practice", "quiz", "complete"]);
+const VALID_STEPS = new Set(["intro", "teach", "vocab", "practice", "speak", "talk", "quiz", "complete"]);
 
 const ROUTES = [
   // Tab routes — bottom nav visible on these
@@ -19,6 +20,8 @@ const ROUTES = [
   { pattern: /^\/learn$/,   name: "learn",  tab: "learn",   showNav: true  },
   { pattern: /^\/media$/,   name: "media",  tab: "media",   showNav: true  },
   { pattern: /^\/profile$/, name: "profile", tab: "profile", showNav: true },
+
+  { pattern: /^\/review$/,  name: "review",  showNav: false },
 
   // Lesson journey — bottom nav hidden
   { pattern: /^\/lesson\/(\d+)$/,                    name: "lesson-journey", showNav: false, params: ["id"] },

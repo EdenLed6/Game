@@ -1,7 +1,8 @@
 // practice.js — Step 4 of LessonJourney.
 //
 // 1:1 port of LessonJourneyActivity.showPracticeCard() (Kotlin :767–1032)
-// and normalizeAnswer() (Kotlin :1034).
+// Answers are checked by checkTyped(), which accepts any common romaji
+// spelling (ko-hi- / koohii, wo / o) as well as kana.
 //
 // The journey shell owns the header, progress bar, step title, back arrow
 // and the bottom continue button. This step renders only the body content
@@ -24,7 +25,7 @@
 //   └──────────────────────────────────────────┘
 //
 // One practice card at a time. The bottom continue button reads "הבא" until
-// the last card, then "לחידון →". CONTINUE moves to the next card if more
+// the last card, then "לדיבור →". CONTINUE moves to the next card if more
 // remain (intercepted via journey.onContinueOverride); on the last card it
 // returns false so the shell's nextOf() advances to QUIZ.
 //
@@ -35,21 +36,7 @@
 
 import { el } from "../../dom.js";
 import { speak } from "../../speaker.js";
-
-// ─────────────────────────────────────────────────────────────
-// normalizeAnswer — port of Kotlin :1034
-//   s.trim().lowercase()
-//    .trimEnd('.', '?', '!', '。', '？')
-//    .replace("\\s+".toRegex(), " ")
-// ─────────────────────────────────────────────────────────────
-function normalizeAnswer(s) {
-  if (s == null) return "";
-  return String(s)
-    .trim()
-    .toLowerCase()
-    .replace(/[.?!。？]+$/, "")
-    .replace(/\s+/g, " ");
-}
+import { checkTyped } from "../../japanese.js";
 
 // Per-step state. We keep this in module scope so re-entering the step
 // (e.g. after the back arrow) starts fresh — the shell's `goto()` calls
@@ -86,7 +73,7 @@ export function Practice({ hostEl, lesson, journey, preserveState }) {
     const isLast = practiceIndex >= total - 1;
 
     // ── Bottom continue button (Kotlin :775–776) ──
-    journey.setContinueLabel(isLast ? "לחידון →" : "הבא");
+    journey.setContinueLabel(isLast ? "לדיבור →" : "הבא");
     journey.setContinueEnabled(false);
 
     // CONTINUE handler: if more cards remain, advance the index and re-render
@@ -197,7 +184,8 @@ export function Practice({ hostEl, lesson, journey, preserveState }) {
     );
 
     // ── Reveal logic (Kotlin :945–972) ──
-    // outcome: true = correct, false = wrong, null = peek (no check)
+    // outcome: true = correct, "close" = one letter off, false = wrong,
+    // null = peek (no check)
     function revealAnswer(outcome) {
       answerCard.hidden = false;
       // Tint via class — three states match Kotlin :956 / :965 / :969.
@@ -217,6 +205,11 @@ export function Practice({ hostEl, lesson, journey, preserveState }) {
           // (:958) — fire on the next tick so the reveal animation has begun.
           setTimeout(() => speak(card.audioText), 0);
         }
+      } else if (outcome === "close") {
+        answerCard.classList.add("lj-practice__answer--peek");
+        feedbackEl.textContent = "כמעט! בדקו את האיות:";
+        feedbackEl.classList.add("lj-practice__feedback--close");
+        feedbackEl.hidden = false;
       } else if (outcome === false) {
         answerCard.classList.add("lj-practice__answer--wrong");
         feedbackEl.textContent = "✗ לא מדויק — התשובה הנכונה:";
@@ -252,9 +245,8 @@ export function Practice({ hostEl, lesson, journey, preserveState }) {
     );
 
     btnCheck.addEventListener("click", () => {
-      const correct =
-        normalizeAnswer(inputEl.value) === normalizeAnswer(card.answer || "");
-      revealAnswer(correct);
+      const result = checkTyped(inputEl.value, card.answer || "");
+      revealAnswer(result === "correct" ? true : result === "close" ? "close" : false);
       btnCheck.disabled = true;
       btnPeek.disabled = true;
     });
