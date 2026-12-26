@@ -4,6 +4,7 @@
 
 import { el } from "../../dom.js";
 import { speak, stopSpeaking } from "../../speaker.js";
+import { icon } from "../../icons.js";
 import { createSpeakPanel, micNote } from "../../speak-panel.js";
 
 export function Talk({ hostEl, lesson, journey, ctx }) {
@@ -12,16 +13,18 @@ export function Talk({ hostEl, lesson, journey, ctx }) {
   let panel = null;
   let run = 0; // bumped on every restart so a stale await can't add lines
 
+  const markDone = (n) => journey.setStepProgress(n / dialogue.lines.length);
   const say = (line) => el("button", {
     type: "button", class: "tk-play", "aria-label": "השמע", onClick: () => { if (!panel) speak(line.ja); },
-  }, "🔊");
+  }, icon("volume"));
 
   function bubble(line, mine, body) {
     return el("div", { class: ["tk-line", mine && "tk-line--mine"] },
       el("span", { class: "tk-who" }, mine ? "את/ה" : dialogue.roles[line.who]),
       body || [
-        el("p", { class: "tk-romaji dir-ltr" }, line.romaji),
-        el("p", { class: "tk-he" }, line.he),
+        el("div", { class: "tk-text" },
+          el("p", { class: "tk-romaji dir-ltr" }, line.romaji),
+          el("p", { class: "tk-he" }, line.he)),
         say(line),
       ]);
   }
@@ -38,6 +41,7 @@ export function Talk({ hostEl, lesson, journey, ctx }) {
     journey.onBackOverride = null; // back leaves the step
     journey.setContinueVisible(true);
     journey.setContinueLabel("דלג לחידון");
+    journey.setContinueQuiet(true);
     const solo = roles.length === 1;
     hostEl.replaceChildren(el("div", { class: "lj-step lj-step--talk" },
       el("p", { class: "sp-lead" }, solo ? "מספרים סיפור ביפנית" : "שיחה ביפנית"),
@@ -66,17 +70,18 @@ export function Talk({ hostEl, lesson, journey, ctx }) {
       requestAnimationFrame(() => node.scrollIntoView({ behavior: "smooth", block: "center" }));
     };
 
-    for (const line of dialogue.lines) {
+    for (const [n, line] of dialogue.lines.entries()) {
+      markDone(n);
       if (line.who !== me) {
         show(bubble(line, false));
         await speak(line.ja);
       } else {
         await new Promise((next) => {
-          const go = el("button", { type: "button", class: "sp-btn", onClick: next }, "דלג על השורה");
+          const go = el("button", { type: "button", class: "sp-btn", onClick: next }, "דילוג על השורה");
           panel = createSpeakPanel({
             phrase: line,
             recall: true,
-            onResult: () => { go.textContent = "ממשיכים ←"; go.classList.add("sp-btn--primary"); },
+            onResult: () => { go.textContent = "ממשיכים"; go.classList.add("sp-btn--primary"); },
           });
           show(bubble(line, true, [el("p", { class: "sp-prompt" }, line.he), panel.node, go]));
         });
@@ -88,11 +93,13 @@ export function Talk({ hostEl, lesson, journey, ctx }) {
       if (mine !== run) return;
     }
 
+    markDone(dialogue.lines.length);
     journey.setContinueVisible(true);
-    journey.setContinueLabel("לחידון →");
+    journey.setContinueLabel("לחידון");
+    journey.setContinueQuiet(false);
     const other = roles.find((r) => r !== me);
     show(el("div", { class: "tk-end" },
-      el("p", { class: "sp-feedback sp-feedback--great" }, roles.length === 1 ? "סיפרת את זה ביפנית! 🎉" : "ניהלת שיחה ביפנית! 🎉"),
+      el("p", { class: "sp-feedback sp-feedback--great" }, roles.length === 1 ? "סיפרת את זה ביפנית!" : "ניהלת שיחה ביפנית!"),
       el("button", { type: "button", class: "sp-btn", onClick: () => (other ? start(other) : start(me)) },
         other ? `החלפת תפקידים: ${dialogue.roles[other]}` : "עוד פעם")));
   }

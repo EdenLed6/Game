@@ -21,6 +21,7 @@
 // `journey.setQuizComplete(passed)` to drive transitions.
 
 import { el, mount } from "../dom.js";
+import { noteNodes } from "../feedback.js";
 import { Intro }    from "./journey/intro.js";
 import { Teach }    from "./journey/teach.js";
 import { Vocab }    from "./journey/vocab.js";
@@ -59,7 +60,7 @@ function titleFor(step, lesson) {
     case "speak":    return "דיבור";
     case "talk":     return "שיחה";
     case "quiz":     return "חידון";
-    case "complete": return "הושלם! 🎉";
+    case "complete": return "הושלם!";
   }
   return "";
 }
@@ -172,10 +173,9 @@ export function LessonJourney({ host, ctx, params }) {
   // Step host — the FrameLayout where each step's content lives.
   const hostEl = el("div", { class: "lj-step-host" });
 
-  // Bottom continue button — mirrors btnContinue in the XML. Its label and
-  // visibility are owned by the journey shell; the QUIZ step hides it
-  // entirely (LessonJourneyActivity.kt:130–131, :1047) because the quiz
-  // owns its own check/next buttons.
+  // Bottom dock — the one place for the main button, an optional quiet second
+  // button, and the note that says how an answer went. It is part of the
+  // column (not fixed), so it can grow without covering the exercise.
   const continueLabel = el("span", { class: "lj-continue__label" }, "המשך");
   const continueBtn = el(
     "button",
@@ -187,13 +187,25 @@ export function LessonJourney({ host, ctx, params }) {
     continueLabel,
   );
 
-  const root = el(
-    "div",
-    { class: "screen lesson-journey" },
-    headerEl,
-    hostEl,
-    continueBtn,
-  );
+  const secondBtn = el("button", { type: "button", class: "btn btn--quiet dock__second", hidden: true });
+  const noteEl = el("div", { class: "dock__note", role: "status" });
+  const dockEl = el("div", { class: "dock" },
+    el("div", { class: "dock__inner" }, noteEl,
+      el("div", { class: "dock__row" }, continueBtn, secondBtn)));
+
+  const root = el("div", { class: "screen lesson-journey" }, headerEl, hostEl, dockEl);
+
+  function setNote(note) {
+    dockEl.className = note ? `dock dock--${note.tone}` : "dock";
+    noteEl.replaceChildren(...(note ? noteNodes(note) : []));
+  }
+  function setProgress(step, part) {
+    const from = PROGRESS[step] ?? 0;
+    const to = PROGRESS[nextOf(step, lesson, hasTalk)] ?? 100;
+    const pct = Math.round(from + (to - from) * part);
+    progressFill.style.width = pct + "%";
+    headerEl.querySelector(".lj-progress").setAttribute("aria-valuenow", String(pct));
+  }
 
   mount(host, root);
 
@@ -220,10 +232,23 @@ export function LessonJourney({ host, ctx, params }) {
     setContinueVisible: (visible) => {
       continueBtn.style.display = visible ? "" : "none";
     },
+    // Skipping shouldn't look like the thing to do next.
+    setContinueQuiet: (quiet) => continueBtn.classList.toggle("btn--quiet", quiet),
     setContinueEnabled: (enabled) => {
       if (enabled) continueBtn.removeAttribute("disabled");
       else continueBtn.setAttribute("disabled", "true");
     },
+    // { tone: "right" | "wrong" | "plain", title, ja, body } or null
+    setNote,
+    // A quieter button beside the main one, or null
+    setSecond: (action) => {
+      secondBtn.hidden = !action;
+      if (action) { secondBtn.replaceChildren(...action.content); secondBtn.onclick = action.onClick; }
+    },
+    // How much of the current step is done (0..1), so the bar moves with
+    // every answer and not only between steps.
+    setStepProgress: (part) => setProgress(currentStep, part),
+    result: null, // the quiz leaves { score, total } here for the last screen
     // Step renderers register a cleanup to run before the next step.
     onDispose: (fn) => { if (typeof fn === "function") disposers.push(fn); },
     // Some steps (TEACH / VOCAB) update the continue label as the user reveals
@@ -239,12 +264,12 @@ export function LessonJourney({ host, ctx, params }) {
 
     // Update header
     titleEl.textContent = titleFor(step, lesson);
-    const pct = PROGRESS[step] ?? 0;
-    progressFill.style.width = pct + "%";
-    headerEl.querySelector(".lj-progress").setAttribute("aria-valuenow", String(pct));
+    setProgress(step, 0);
 
-    // Continue button defaults — the QUIZ step overrides these by calling
-    // journey.setContinueVisible(false) in its renderer.
+    // Dock defaults; each step changes what it needs.
+    setNote(null);
+    journey.setSecond(null);
+    journey.setContinueQuiet(false);
     continueBtn.style.display = "";
     continueBtn.removeAttribute("disabled");
     continueLabel.textContent = "המשך";

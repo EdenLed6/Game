@@ -1,317 +1,223 @@
-// practice.js — Step 4 of LessonJourney.
+// practice.js — PRACTICE step: one card at a time.
 //
-// 1:1 port of LessonJourneyActivity.showPracticeCard() (Kotlin :767–1032)
-// Answers are checked by checkTyped(), which accepts any common romaji
-// spelling (ko-hi- / koohii, wo / o) as well as kana.
+// Answers are built from tiles (tiles.js). Whoever wants a harder round can
+// switch to typing; the choice is remembered. Typed answers go through
+// checkTyped(), which accepts any common romaji spelling as well as kana.
 //
-// The journey shell owns the header, progress bar, step title, back arrow
-// and the bottom continue button. This step renders only the body content
-// into the host element it receives:
-//
-//   ┌──────────────────────────────────────────┐
-//   │            X / N (counter)               │
-//   │         מה תגידו? (instruction)          │
-//   │   ┌─────── prompt card ───────┐          │
-//   │   │  card.prompt (26sp bold)  │          │
-//   │   └───────────────────────────┘          │
-//   │   <textarea placeholder=inputHint, 3 rows>│
-//   │   [feedback line — hidden by default]    │
-//   │   ┌─── answer reveal card ────┐          │
-//   │   │  answer (20sp bold red)   │ (hidden) │
-//   │   │  answerSub (16sp muted)   │          │
-//   │   │  [44dp 🔊 button]         │          │
-//   │   └───────────────────────────┘          │
-//   │   [בדוק ✓]   [גלה 👁]                    │
-//   └──────────────────────────────────────────┘
-//
-// One practice card at a time. The bottom continue button reads "הבא" until
-// the last card, then "לדיבור →". CONTINUE moves to the next card if more
-// remain (intercepted via journey.onContinueOverride); on the last card it
-// returns false so the shell's nextOf() advances to QUIZ.
-//
-// The PRACTICE step keeps `practiceIndex` in module-scope state. The shell's
-// back arrow on PRACTICE rewinds out of the step entirely (to VOCAB or TEACH
-// depending on whether the lesson has vocab) — see lesson-journey.js
-// onBack() and Kotlin :214–222.
+// The dock's main button is "check" and then "next"; peeking is always
+// allowed and never counts against the learner.
 
 import { el } from "../../dom.js";
 import { speak } from "../../speaker.js";
-import { checkTyped } from "../../japanese.js";
+import { checkTyped, hasHebrew, toJapanese } from "../../japanese.js";
+import { buildTiles, inPlace } from "../../tiles.js";
+import { icon, maru } from "../../icons.js";
+import { play } from "../../sfx.js";
+import { praise, almost, missed, soundButton, dirOf } from "../../feedback.js";
 
-// Per-step state. We keep this in module scope so re-entering the step
-// (e.g. after the back arrow) starts fresh — the shell's `goto()` calls
-// the renderer once per entry and we reset on first render.
 const SKIPPABLE_FROM = 10; // cards
+const TYPING_KEY = "kimura.practice_typing";
+const LEADING_EMOJI = /^(?:[\p{Extended_Pictographic}\p{Regional_Indicator}\u200d\ufe0f\u20e3]+)\s*/u;
 
-let practiceIndex = 0;
+function prefersTyping() {
+  try { return localStorage.getItem(TYPING_KEY) === "1"; } catch { return false; }
+}
+function rememberTyping(on) {
+  try { on ? localStorage.setItem(TYPING_KEY, "1") : localStorage.removeItem(TYPING_KEY); } catch { /* private mode */ }
+}
 
-export function Practice({ hostEl, lesson, journey, preserveState }) {
-  const cards = Array.isArray(lesson.practiceCards) ? lesson.practiceCards : [];
-  const total = cards.length;
+function promptCard(card) {
+  const text = card.prompt || "";
+  const picture = (LEADING_EMOJI.exec(text) || [""])[0];
+  const rest = text.slice(picture.length);
+  // A Japanese prompt can be heard. English loanword prompts can't: the voice
+  // would give the answer away or mangle the word.
+  const sayable = /[a-z]/i.test(rest) && !/\d/.test(rest) && !hasHebrew(rest) && !/Japanglish/.test(card.promptLabel) && toJapanese(rest);
+  return el("div", { class: "prompt" },
+    picture ? el("div", { class: "prompt__picture", "aria-hidden": "true" }, picture.trim()) : null,
+    el("p", { class: ["prompt__text", rest.length > 40 && "prompt__text--long"], dir: dirOf(rest) }, rest),
+    sayable ? soundButton(rest) : null);
+}
 
-  // The shell already skips PRACTICE when total === 0 via nextOf(); guard
-  // anyway so a deep-link to #/lesson/:id/practice on a vocab-only lesson
-  // doesn't blow up.
-  if (total === 0) {
-    journey.advance();
-    return;
-  }
+// ── Two ways to answer. Each returns { node, value(), lock(), focus() } ──
 
-  // Reset on a fresh entry into the step. `preserveState` is true only for
-  // shell-initiated re-renders (rerender()), which we don't use here. Any
-  // top-level entry (goto from VOCAB/TEACH or back from QUIZ) resets to
-  // the first card to mirror the Kotlin behavior — Kotlin's onBack from
-  // QUIZ at :223 sets quizIndex/quizScore back to 0 but leaves practiceIndex
-  // intact. The simplest faithful port is to leave practiceIndex sticky
-  // across navigations within the lifetime of the screen but clamp it.
-  if (!preserveState) {
-    if (practiceIndex >= total || practiceIndex < 0) practiceIndex = 0;
-  }
-
-  // Render the current card. Re-renders happen when CONTINUE moves to the
-  // next card without leaving the step.
-  function render() {
-    const card = cards[practiceIndex];
-    const isLast = practiceIndex >= total - 1;
-
-    // ── Bottom continue button (Kotlin :775–776) ──
-    journey.setContinueLabel(isLast ? "לדיבור →" : "הבא");
-    journey.setContinueEnabled(false);
-
-    // CONTINUE handler: if more cards remain, advance the index and re-render
-    // (return true to swallow the shell's default advance). On the last card,
-    // return false so the shell's nextOf() takes us to QUIZ.
-    journey.onContinueOverride = () => {
-      if (practiceIndex < total - 1) {
-        practiceIndex++;
-        render();
-        return true;
-      }
-      return false;
+function tileAnswer(set, hebrew, onChange, romajiVoice) {
+  if (set.mode === "choice") {
+    let picked = null;
+    const buttons = set.tiles.map((text) => el("button", {
+      type: "button", class: "tile tile--choice", "aria-pressed": "false",
+      onClick: () => {
+        picked = text;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === text)));
+        play("tap");
+        romajiVoice(text);
+        onChange(true);
+      },
+    }, text));
+    return {
+      node: el("div", { class: "choices", dir: "ltr" }, buttons),
+      value: () => picked || "",
+      lock: () => buttons.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === set.solution[0]) b.classList.add("tile--right");
+        else if (b.textContent === picked) b.classList.add("tile--wrong");
+      }),
     };
+  }
 
-    // ── Counter (Kotlin :795–804) ──
-    const counterEl = el(
-      "p",
-      { class: "lj-counter lj-practice__counter" },
-      `${practiceIndex + 1} / ${total}`,
-    );
+  const placed = []; // indexes into set.tiles, in the learner's order
+  const dir = hebrew ? "rtl" : "ltr";
+  const line = el("div", { class: ["line", set.mode === "letters" && "line--letters", set.solution.join(" ").length > 24 && "line--long"], dir, "aria-label": "התשובה שלך" });
+  let locked = false;
+  const bank = set.tiles.map((text, i) => el("button", {
+    type: "button", class: "tile",
+    onClick: () => { if (!locked) { placed.push(i); update(); romajiVoice(text); } },
+  }, text));
 
-    // ── Instruction label (Kotlin :807–817) ──
-    const labelEl = el(
-      "p",
-      { class: "lj-practice__label" },
-      card.promptLabel || "",
-    );
+  function update() {
+    play("tap");
+    bank.forEach((b, i) => { b.disabled = placed.includes(i); });
+    line.replaceChildren(...placed.map((i, at) => el("button", {
+      type: "button", class: ["tile", "tile--placed", at === placed.length - 1 && "tile--new"], "aria-label": `${set.tiles[i]}, הסר`,
+      onClick: () => { if (!locked) { placed.splice(placed.indexOf(i), 1); update(); } },
+    }, set.tiles[i])));
+    onChange(placed.length > 0);
+  }
 
-    // ── Prompt card (Kotlin :820–840) ──
-    const promptCard = el(
-      "div",
-      { class: "lj-card lj-practice__prompt" },
-      el("p", { class: "lj-practice__prompt-text" }, card.prompt || ""),
-    );
-
-    // ── Input field (Kotlin :843–865) ──
-    // <textarea> with 3 rows, native auto-direction so Hebrew/Japanese input
-    // both render correctly. The accessible label is the instruction text.
-    const inputId = `lj-practice-input-${lesson.id}-${practiceIndex}`;
-    const srLabel = el(
-      "label",
-      { class: "lj-practice__sr-label", for: inputId },
-      card.promptLabel || "תשובה",
-    );
-    const inputEl = el("textarea", {
-      id: inputId,
-      class: "lj-practice__input",
-      rows: 3,
-      dir: "auto",
-      placeholder: card.inputHint || "כתבו את התשובה...",
-      autocapitalize: "sentences",
-      autocomplete: "off",
-      spellcheck: "false",
-    });
-
-    // ── Feedback line (Kotlin :868–878) ──
-    const feedbackEl = el("p", {
-      class: "lj-practice__feedback",
-      hidden: true,
-    });
-
-    // ── Answer reveal card (Kotlin :881–943) ──
-    const answerTextEl = el(
-      "p",
-      { class: "lj-practice__answer-text" },
-      card.answer || "",
-    );
-
-    const answerInner = [answerTextEl];
-    if (card.answerSub && String(card.answerSub).trim().length > 0) {
-      answerInner.push(
-        el("p", { class: "lj-practice__answer-sub", dir: "auto" }, card.answerSub),
-      );
-    }
-    const hasAudio = typeof card.audioText === "string" && card.audioText.trim().length > 0;
-    if (hasAudio) {
-      // Make the answer text itself click-to-speak as well (Kotlin :905–909).
-      answerTextEl.classList.add("lj-practice__answer-text--clickable");
-      answerTextEl.setAttribute("role", "button");
-      answerTextEl.setAttribute("tabindex", "0");
-      answerTextEl.addEventListener("click", () => speak(card.audioText));
-      answerTextEl.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          speak(card.audioText);
-        }
+  return {
+    node: el("div", { class: "build" }, line, el("div", { class: "bank", dir }, bank)),
+    value: () => placed.map((i) => set.tiles[i]).join(set.join),
+    lock: () => {
+      locked = true;
+      bank.forEach((b) => { b.disabled = true; });
+      const fits = inPlace(placed.map((i) => set.tiles[i]), set.solution);
+      [...line.children].forEach((t, at) => {
+        t.disabled = true;
+        t.classList.remove("tile--new");
+        t.classList.add(fits[at] ? "tile--right" : "tile--wrong");
       });
+    },
+  };
+}
 
-      // 44dp circular red speaker button (Kotlin :924–941 — the Kotlin code
-      // creates a 48dp button but the spec says 44dp; honor the spec).
-      answerInner.push(
-        el(
-          "button",
-          {
-            type: "button",
-            class: "lj-speaker lj-practice__speaker",
-            "aria-label": "השמע",
-            onClick: () => speak(card.audioText),
-          },
-          el("span", { "aria-hidden": "true" }, "🔊"),
-        ),
-      );
-    }
-    const answerCard = el(
-      "div",
-      { class: "lj-card lj-practice__answer", hidden: true },
-      ...answerInner,
-    );
+function typedAnswer(card, onChange, onEnter) {
+  const input = el("textarea", {
+    class: "typed", rows: 2, dir: "auto", placeholder: card.inputHint || "כתבו את התשובה...",
+    autocapitalize: "off", autocomplete: "off", spellcheck: false, enterkeyhint: "done", "aria-label": card.promptLabel || "תשובה",
+    onInput: () => onChange(input.value.trim().length > 0),
+    onKeydown: (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); onEnter(); } },
+  });
+  return {
+    node: input,
+    value: () => input.value,
+    lock: () => { input.readOnly = true; input.blur(); },
+    focus: () => requestAnimationFrame(() => input.focus()),
+  };
+}
 
-    // ── Reveal logic (Kotlin :945–972) ──
-    // outcome: true = correct, "close" = one letter off, false = wrong,
-    // null = peek (no check)
-    function revealAnswer(outcome) {
-      answerCard.hidden = false;
-      // Tint via class — three states match Kotlin :956 / :965 / :969.
-      answerCard.classList.remove(
-        "lj-practice__answer--correct",
-        "lj-practice__answer--wrong",
-        "lj-practice__answer--peek",
-      );
-      if (outcome === true) {
-        answerCard.classList.add("lj-practice__answer--correct");
-        feedbackEl.textContent = "✓ נכון!";
-        feedbackEl.classList.remove("lj-practice__feedback--wrong");
-        feedbackEl.classList.add("lj-practice__feedback--correct");
-        feedbackEl.hidden = false;
-        if (hasAudio) {
-          // Mirror Kotlin's binding.root.post { speaker.speak(card.audioText) }
-          // (:958) — fire on the next tick so the reveal animation has begun.
-          setTimeout(() => speak(card.audioText), 0);
-        }
-      } else if (outcome === "close") {
-        answerCard.classList.add("lj-practice__answer--peek");
-        feedbackEl.textContent = "כמעט! בדקו את האיות:";
-        feedbackEl.classList.add("lj-practice__feedback--close");
-        feedbackEl.hidden = false;
-      } else if (outcome === false) {
-        answerCard.classList.add("lj-practice__answer--wrong");
-        feedbackEl.textContent = "✗ לא מדויק — התשובה הנכונה:";
-        feedbackEl.classList.remove("lj-practice__feedback--correct");
-        feedbackEl.classList.add("lj-practice__feedback--wrong");
-        feedbackEl.hidden = false;
-      } else {
-        answerCard.classList.add("lj-practice__answer--peek");
-        feedbackEl.hidden = true;
-      }
-      // Enable the bottom continue button (Kotlin :947).
+export function Practice({ hostEl, lesson, journey }) {
+  const cards = lesson.practiceCards || [];
+  const total = cards.length;
+  if (!total) { journey.advance(); return; }
+
+  let index = 0;
+  let streak = 0;
+  let typing = prefersTyping();
+
+  function render() {
+    const card = cards[index];
+    const isLast = index === total - 1;
+    const hebrew = hasHebrew(card.answer);
+    const set = buildTiles(card, cards);
+    let done = false;
+
+    // Hearing each piece as it is placed turns the exercise into listening
+    // too. Digits stay silent: their sound is the question.
+    const sayPiece = (text) => { if (!hebrew && !/^\d/.test(text)) speak(text); };
+    const onChange = (ready) => journey.setContinueEnabled(ready);
+    const useTiles = set && !typing;
+    const answer = useTiles
+      ? tileAnswer(set, hebrew, onChange, sayPiece)
+      : typedAnswer(card, onChange, () => { if (!done && answer.value().trim()) check(); });
+
+    const prompt = promptCard(card);
+
+    function reveal(note) {
+      done = true;
+      requestAnimationFrame(() => (answer.node.querySelector(".line") || answer.node).scrollIntoView({ block: "nearest", behavior: "smooth" }));
+      answer.lock();
+      links.remove();
+      journey.setSecond(null);
+      journey.setStepProgress((index + 1) / total);
+      journey.setNote({
+        ...note,
+        body: [
+          el("p", { class: "note__answer" },
+            el("bdi", {}, card.answer),
+            card.audioText ? soundButton(card.audioText, { label: "השמע את התשובה" }) : null),
+          card.answerSub ? el("p", { class: "note__sub", dir: dirOf(card.answerSub) }, card.answerSub) : null,
+        ],
+      });
+      journey.setContinueLabel(isLast ? "לדיבור" : "הבא");
       journey.setContinueEnabled(true);
-      // Hide the on-screen keyboard on mobile (Kotlin :948–950).
-      try { inputEl.blur(); } catch (_) { /* ignore */ }
     }
 
-    // ── Buttons row (Kotlin :975–1026) ──
-    const btnCheck = el(
-      "button",
-      {
-        type: "button",
-        class: "btn lj-practice__btn lj-practice__btn--check",
-      },
-      "בדוק ✓",
-    );
-    const btnPeek = el(
-      "button",
-      {
-        type: "button",
-        class: "btn lj-practice__btn lj-practice__btn--peek",
-      },
-      "גלה 👁",
-    );
-
-    btnCheck.addEventListener("click", () => {
+    function check() {
+      const value = answer.value();
       // Digits and number words compare equal, so copying the prompt of a
       // number card must not pass as an answer.
-      const copied = inputEl.value.trim().toLowerCase() === (card.prompt || "").toLowerCase();
-      const result = copied ? "wrong" : checkTyped(inputEl.value, card.answer || "");
-      revealAnswer(result === "correct" ? true : result === "close" ? "close" : false);
-      btnCheck.disabled = true;
-      btnPeek.disabled = true;
-    });
-    btnPeek.addEventListener("click", () => {
-      revealAnswer(null);
-      btnCheck.disabled = true;
-      btnPeek.disabled = true;
-    });
+      const copied = value.trim().toLowerCase() === (card.prompt || "").toLowerCase();
+      let result = copied ? "wrong" : checkTyped(value, card.answer || "");
+      if (result === "correct") {
+        streak++;
+        prompt.append(maru());
+        play("right");
+        if (card.audioText) setTimeout(() => { if (done && cards[index] === card) speak(card.audioText); }, 450);
+        reveal(praise(streak));
+      } else {
+        streak = 0;
+        play("wrong");
+        // With tiles, "one letter off" means another word (wa / wo), not a typo.
+        reveal(result === "close" && !useTiles ? almost : missed);
+      }
+    }
 
-    const btnRow = el(
-      "div",
-      { class: "lj-practice__btn-row" },
-      btnCheck,
-      btnPeek,
-    );
+    journey.onContinueOverride = () => {
+      if (!done) { check(); return true; }
+      if (isLast) return false;
+      index++;
+      render();
+      return true;
+    };
 
-    // The booklet drills make some lessons long; nobody should be stuck in one.
-    const skipBtn = total > SKIPPABLE_FROM && !isLast
-      ? el("button", {
-          type: "button",
-          class: "lj-practice__skip",
-          onClick: () => {
-            journey.onContinueOverride = null; // it would only go to the next card
-            journey.advance();
-          },
-        }, "דלגו לדיבור")
-      : null;
+    const links = el("div", { class: "links" },
+      set ? el("button", {
+        type: "button", class: "link",
+        onClick: () => { typing = !typing; rememberTyping(typing); render(); },
+      }, icon(typing ? "tiles" : "keyboard"), typing ? "לבנות מאריחים" : "להקליד במקום") : null,
+      total > SKIPPABLE_FROM && !isLast ? el("button", {
+        type: "button", class: "link",
+        onClick: () => { journey.onContinueOverride = null; journey.advance(); },
+      }, "דלגו לדיבור") : null);
 
-    // ── Mount ──
-    hostEl.innerHTML = "";
-    hostEl.appendChild(
-      el(
-        "div",
-        { class: "lj-step lj-step--practice" },
-        counterEl,
-        labelEl,
-        promptCard,
-        srLabel,
-        inputEl,
-        feedbackEl,
-        answerCard,
-        btnRow,
-        skipBtn,
-      ),
-    );
+    journey.setNote(null);
+    journey.setContinueLabel("בדיקה");
+    journey.setContinueEnabled(false);
+    journey.setSecond({ content: [icon("eye"), "גלה"], onClick: () => reveal({ tone: "plain", title: "התשובה" }) });
+    journey.setStepProgress(index / total);
 
-    // Focus the input on mount (Kotlin :1031). Use rAF so the textarea is in
-    // the DOM and visible before we focus — avoids scroll jumps on iOS.
-    requestAnimationFrame(() => {
-      try { inputEl.focus({ preventScroll: false }); } catch (_) { /* ignore */ }
-    });
+    hostEl.replaceChildren(el("div", { class: "lj-step lj-step--practice" },
+      el("div", { class: "ask" },
+        el("p", { class: "ask__count" }, `${index + 1} / ${total}`),
+        el("h2", { class: "ask__label" }, card.promptLabel || "")),
+      prompt, answer.node, links));
+    hostEl.scrollTop = 0;
+    if (answer.focus) answer.focus();
   }
 
-  // Clear our continue override when the step is torn down so the next
-  // step starts with a clean shell.
-  journey.onDispose && journey.onDispose(() => {
-    if (journey.onContinueOverride) journey.onContinueOverride = null;
-    // Reset the index so re-entering the lesson starts at card 1.
-    practiceIndex = 0;
+  journey.onDispose(() => {
+    index = -1; // stops a pending voice
+    journey.onContinueOverride = null;
   });
-
   render();
 }

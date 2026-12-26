@@ -1,313 +1,110 @@
-/* ============================================================
- * Kimura — component shapes
- * Each rule below is the CSS port of one bg_*.xml shape drawable.
- * ========================================================== */
+/* components.css — the pieces every screen is built from.
+ *
+ * --u is the unit everything inside a screen is measured in: 1% of the width
+ * on a phone, whatever width the phone reports. Height caps it, so a desktop
+ * window gets a normal-sized column instead of giant buttons, with no need to
+ * guess which device this is. */
 
-/* bg_app.xml — bitmap of bg_japanese.png, fill */
-.bg-app {
-  background-image: url("../assets/bg_japanese.png");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+:root {
+  --u: clamp(3.5px, min(1vw, 0.58vh), 12px);
+  --col: min(100%, max(560px, calc(100 * var(--u))));
+
+  --t-s: calc(3.6 * var(--u));
+  --t-m: calc(4.2 * var(--u));
+  --t-l: calc(5 * var(--u));
+  --t-xl: calc(6.4 * var(--u));
+  --t-xxl: calc(8.6 * var(--u));
+
+  --ink: #2A1208;
+  --ink-soft: #6A5246;
+  --paper: #FCF4E6;
+  --paper-deep: #F5E8D5;
+  --edge: #DCC7A6;
+  --red: #C0362A;
+  --red-deep: #8A1F16;
+  --right: #3B7436;
+  --right-deep: #2A5626;
+  --right-soft: #E5EED3;
+  --wrong: #A54A0C;
+  --wrong-soft: #FBE4CB;
+  --gold: #F2A81D;
+
+  --serif: "Frank Ruhl Libre", "Heebo", serif;
+  --ja: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --round: calc(4.4 * var(--u));
 }
 
-/* bg_avatar_circle.xml — solid red oval */
-.bg-avatar-circle {
-  background: var(--color-primary);
-  border-radius: 50%;
-}
-
-/* bg_card_modern.xml — washi card 20dp radius + 1dp washi stroke */
-.bg-card-modern {
-  background: var(--color-surface-washi);
-  border-radius: 20px;
-  border: 1px solid var(--color-card-stroke-washi);
-}
-
-/* bg_flashcard_back.xml — red gradient 24dp radius */
-.bg-flashcard-back {
-  background: linear-gradient(135deg, #C0362A 0%, #6A1410 100%);
-  border-radius: 24px;
-}
-
-/* bg_flashcard_front.xml — washi 24dp + 1.5dp stroke */
-.bg-flashcard-front {
-  background: var(--color-surface-washi);
-  border-radius: 24px;
-  border: 1.5px solid var(--color-card-stroke-washi);
-}
-
-/* bg_gradient_hero.xml — bitmap of bg_header.png */
-.bg-gradient-hero {
-  background-image: url("../assets/bg_header.png");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-}
-
-/* bg_grammar_pattern.xml — soft surface, 10dp radius */
-.bg-grammar-pattern {
-  background: var(--color-surface-soft);
-  border-radius: 10px;
-  border: 1px solid var(--color-divider-soft);
-}
-
-/* bg_hero_green.xml — red gradient (same as flashcard back, no radius) */
-.bg-hero-green {
-  background: linear-gradient(135deg, #C0362A 0%, #6A1410 100%);
-}
-
-/* bg_icon_bubble.xml — soft surface, 16dp radius */
-.bg-icon-bubble {
-  background: var(--color-surface-soft);
-  border-radius: 16px;
-  border: 1px solid var(--color-divider-soft);
-}
-
-/* bg_lesson_card_completed.xml — washi + 2dp green stroke + 20dp */
-.bg-lesson-card-completed {
-  background: var(--color-surface-washi);
-  border-radius: 20px;
-  border: 2px solid var(--color-correct);
-}
-
-/* bg_lesson_card_default.xml — washi + 1dp washi stroke + 20dp */
-.bg-lesson-card-default {
-  background: var(--color-surface-washi);
-  border-radius: 20px;
-  border: 1px solid var(--color-card-stroke-washi);
-}
-
-/* bg_lesson_number_chip.xml — soft pill (50dp radius) */
-.bg-lesson-number-chip {
-  background: var(--color-surface-soft);
-  border-radius: 999px;
-}
-
-/* bg_node_active.xml — oval, ecru fill + 4dp ecru-dark stroke */
-.bg-node-active {
-  background: var(--color-node-active-fill);
-  border: 4px solid var(--color-node-active-stroke);
-  border-radius: 50%;
-}
-
-/* bg_node_completed.xml — oval, primary red + 3dp red-dark stroke */
-.bg-node-completed {
-  background: var(--color-node-completed-fill);
-  border: 3px solid var(--color-node-completed-stroke);
-  border-radius: 50%;
-}
-
-/* bg_node_locked.xml — oval, dust fill + 3dp slate stroke */
-.bg-node-locked {
-  background: var(--color-node-locked-fill);
-  border: 3px solid var(--color-node-locked-stroke);
-  border-radius: 50%;
-}
-
-/* bg_option_correct.xml — green pill, 16dp + 2dp green stroke */
-.bg-option-correct {
-  background: var(--color-option-correct-bg);
-  border-radius: 16px;
-  border: 2px solid var(--color-option-correct-stroke);
-}
-
-/* bg_option_default.xml — washi 16dp + 1.5dp soft stroke */
-.bg-option-default {
-  background: var(--color-option-default-bg);
-  border-radius: 16px;
-  border: 1.5px solid var(--color-option-default-stroke);
-}
-
-/* bg_option_selected.xml — yellow 16dp + 2dp gold stroke */
-.bg-option-selected {
-  background: var(--color-option-selected-bg);
-  border-radius: 16px;
-  border: 2px solid var(--color-option-selected-stroke);
-}
-
-/* bg_option_wrong.xml — red 16dp + 2dp red stroke */
-.bg-option-wrong {
-  background: var(--color-option-wrong-bg);
-  border-radius: 16px;
-  border: 2px solid var(--color-option-wrong-stroke);
-}
-
-/* bg_progress_hero.xml — dark espresso 16dp */
-.bg-progress-hero {
-  background: var(--color-chip-dark);
-  border-radius: 16px;
-}
-
-/* bg_score_badge.xml — gold gradient 16dp */
-.bg-score-badge {
-  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-  border-radius: 16px;
-}
-
-/* bg_section_header.xml — soft surface, 8dp */
-.bg-section-header {
-  background: var(--color-surface-soft);
-  border-radius: 8px;
-}
-
-/* bg_stats_chip.xml — espresso pill 50dp */
+.bg-avatar-circle { background: var(--color-primary); border-radius: 50%; }
+.bg-gradient-hero { background: url("../assets/bg_header.png") center / cover no-repeat; }
 .bg-stats-chip {
   background: var(--color-chip-dark);
   border-radius: 999px;
-  color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 10px;
+  color: #fff;
+  display: inline-flex; align-items: center; gap: 4px;
   height: var(--dim-stats-chip-h);
-  font-size: 14px;
   font-weight: 700;
 }
+.t-muted { color: var(--ink-soft); }
+.stub-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
 
-/* bg_toolbar_gradient.xml — vertical red gradient (180deg) */
-.bg-toolbar-gradient {
-  background: linear-gradient(180deg, #C0362A 0%, #8A1F16 100%);
-}
+.ico { display: block; width: 1.35em; height: 1.35em; flex: none; }
+[lang="ja"] { font-family: var(--ja); }
 
-/* bg_unit_banner.xml — solid red 16dp */
-.bg-unit-banner {
-  background: var(--color-primary);
-  border-radius: 16px;
-  color: #FFFFFF;
-}
-
-/* bg_white_round.xml — washi 20dp + 1dp washi stroke (alias of card-modern) */
-.bg-white-round {
-  background: var(--color-surface-washi);
-  border-radius: 20px;
-  border: 1px solid var(--color-card-stroke-washi);
-}
-
-/* bg_achievement_pill.xml — gold-light pill 50dp + 1.5dp gold stroke */
-.bg-achievement-pill {
-  background: var(--color-achievement-bg);
-  border-radius: 999px;
-  border: 1.5px solid var(--color-achievement-stroke);
-}
-
-/* ============================================================
- * Buttons — ported from styles in themes.xml
- * ========================================================== */
+/* ── Buttons: they stand on an edge and sink when pressed ─── */
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--dim-button-corner-radius);
-  min-height: 54px;
-  padding: 0 24px;
-  font-weight: 700;
-  font-size: var(--font-size-body);
-  background: var(--color-primary);
-  color: var(--color-white);
-  border: 2px solid var(--color-primary-dark);
-  text-transform: none;
-  cursor: pointer;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.15s ease;
+  --edge-h: calc(1.1 * var(--u));
+  display: inline-flex; align-items: center; justify-content: center; gap: calc(2 * var(--u));
+  box-sizing: border-box;
+  min-height: calc(14 * var(--u));
+  margin-bottom: var(--edge-h);
+  padding: 0 calc(5 * var(--u));
+  border: 0; border-radius: var(--round);
+  background: var(--red); color: #fff;
+  box-shadow: 0 var(--edge-h) 0 var(--red-deep);
+  font: 700 var(--t-l)/1.2 "Heebo", sans-serif;
+  text-decoration: none; cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background-color 0.15s;
 }
-.btn:active { opacity: 0.85; }
-
+.btn:active:not(:disabled) { transform: translateY(var(--edge-h)); box-shadow: 0 0 0 var(--red-deep); }
+.btn:disabled { background: #E3D3BA; color: #8A7462; box-shadow: 0 var(--edge-h) 0 #CDB997; cursor: default; }
 .btn--block { display: flex; width: 100%; }
+.btn--quiet { background: var(--paper); color: var(--red-deep); box-shadow: 0 var(--edge-h) 0 var(--edge), inset 0 0 0 1.5px var(--edge); }
+.btn--quiet:active:not(:disabled) { box-shadow: 0 0 0 var(--edge), inset 0 0 0 1.5px var(--edge); }
+.btn[hidden] { display: none; }
 
-.btn--outlined {
-  background: transparent;
-  color: var(--color-primary);
-  border: 2px solid var(--color-primary);
+.sound {
+  flex: none;
+  display: grid; place-items: center;
+  width: calc(11.5 * var(--u)); height: calc(11.5 * var(--u));
+  min-width: 44px; min-height: 44px;
+  padding: 0; border: 0; border-radius: 50%;
+  background: rgba(192, 54, 42, 0.1); color: var(--red);
+  font-size: var(--t-l); cursor: pointer;
+}
+.sound:active { background: rgba(192, 54, 42, 0.24); }
+.sound--big { width: calc(17 * var(--u)); height: calc(17 * var(--u)); background: var(--red); color: #fff; font-size: var(--t-xl); }
+.sound--big:active { background: var(--red-deep); }
+
+.link {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  min-height: 44px; padding: 0 calc(2 * var(--u));
+  border: 0; background: none; color: var(--red-deep);
+  font: 500 var(--t-m)/1.2 "Heebo", sans-serif;
+  text-decoration: underline; text-decoration-color: rgba(138, 31, 22, 0.35); text-underline-offset: 0.3em;
+  cursor: pointer;
 }
 
-.btn--gold {
-  background: var(--color-secondary);
-  color: var(--color-on-surface);
-  border: 2px solid var(--color-secondary-dark);
-  min-height: 56px;
-  padding: 0 32px;
-  font-size: 16px;
-  border-radius: 28px;
-  box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.05);
-}
+:is(button, a, input, textarea):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-.btn--small {
-  min-height: 40px;
-  padding: 0 16px;
-  font-size: 13px;
-  border-radius: 20px;
-}
+/* ── Red-ink marks ───────────────────────────────────────── */
 
-.btn--audio {
-  width: 44px;
-  height: 44px;
-  min-height: 0;
-  padding: 0;
-  border-radius: 22px;
-  background: var(--color-primary);
-  color: var(--color-white);
-}
+.ink { fill: none; stroke: #CF2F22; stroke-linecap: round; stroke-dasharray: 1.02; stroke-dashoffset: 1.02; animation: ink 0.42s 0.05s ease-out forwards; }
+@keyframes ink { to { stroke-dashoffset: 0; } }
+.maru .ink { stroke-width: 6; }
+.hanamaru .ink { stroke-width: 7; animation-duration: 0.9s; animation-delay: 0.15s; }
+.hanamaru .ink--2 { animation-duration: 1.3s; animation-delay: 1s; animation-timing-function: linear; }
 
-.btn--option {
-  background: var(--color-surface);
-  color: var(--color-on-surface);
-  border: 2px solid var(--color-primary);
-  border-radius: 16px;
-  min-height: 58px;
-  padding: 0 20px;
-  justify-content: flex-start;
-  text-align: start;
-  font-weight: 400;
-  font-size: 15px;
-}
-
-/* ============================================================
- * Card — generic MaterialCardView port
- * ========================================================== */
-
-.card {
-  background: var(--color-surface);
-  border-radius: 16px;
-  border: 1px solid var(--color-card-stroke);
-  padding: 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
-}
-
-.card--washi {
-  background: var(--color-surface-washi);
-  border-color: var(--color-card-stroke-washi);
-}
-
-/* Section card spacing */
-.stack > * + * { margin-top: var(--dim-section-spacing); }
-.stack-sm > * + * { margin-top: 8px; }
-.stack-md > * + * { margin-top: 12px; }
-
-/* ============================================================
- * Text utilities
- * ========================================================== */
-.t-display { font-size: var(--font-size-display); font-weight: 700; color: var(--color-white); }
-.t-score   { font-size: var(--font-size-score);   font-weight: 700; color: var(--color-primary); }
-.t-title   { font-size: var(--font-size-card-title); font-weight: 700; }
-.t-muted   { color: var(--color-on-surface-muted); }
-.t-primary { color: var(--color-primary); }
-.t-gold    { color: var(--color-secondary); }
-.t-correct { color: var(--color-correct); }
-.t-wrong   { color: var(--color-wrong); }
-.t-bold    { font-weight: 700; }
-.t-center  { text-align: center; }
-
-/* Stub placeholder used by empty screen modules until other agents fill them */
-.stub-screen {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-  text-align: center;
-  color: var(--color-on-surface-muted);
-  font-size: 16px;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition: none !important; }
 }

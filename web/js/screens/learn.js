@@ -1,23 +1,8 @@
 // learn.js — Learn tab.
 //
-// Ports fragment_learn.xml + LessonPathAdapter.kt:
-//   • Header banner: "Kimura" title + streak chip + XP chip (bg_header.png)
-//   • Scrollable lesson journey path:
-//       - Unit header cards (5 units, hardcoded ranges + colors per
-//         LessonPathAdapter.UNITS / UNIT_COLORS)
-//       - Lesson nodes with zigzag (alternating left/right) layout, solid
-//         connectors between consecutive nodes (3dp × 20dp cardStroke,
-//         matches item_lesson_node.xml vConnectorBottom), completed/active/
-//         locked states
-//   • Tap a node → navigate to #/lesson/${id} (matches Android intent into
-//     LessonJourneyActivity)
-//
-// Sources of truth:
-//   .ui-source/app/src/main/res/layout/fragment_learn.xml
-//   .ui-source/app/src/main/res/layout/item_unit_header.xml
-//   .ui-source/app/src/main/res/layout/item_lesson_node.xml
-//   .ui-source/app/src/main/java/.../adapter/LessonPathAdapter.kt
-//   .ui-source/app/src/main/java/.../LearnFragment.kt
+// Header banner with streak and XP, then the course as a winding path of
+// lessons grouped into units. Every lesson is open; the next unfinished one is
+// marked and scrolled into view.
 
 import { el, mount } from "../dom.js";
 import {
@@ -25,35 +10,26 @@ import {
   getTotalXP,
   getStreak,
 } from "../store.js";
+import { icon } from "../icons.js";
 import { duePhrases, SESSION_SIZE } from "../review.js";
 
-// Inject the screen-local stylesheet once (idempotent — won't double up).
-function ensureStylesheet() {
-  const HREF = "css/screens/learn.css";
-  const links = document.head.querySelectorAll('link[rel="stylesheet"]');
-  for (const link of links) {
-    if (link.getAttribute("href") === HREF) return;
-  }
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = HREF;
-  document.head.appendChild(link);
-}
-
-// Hardcoded units — copied verbatim from LessonPathAdapter.UNITS / UNIT_COLORS.
+// The course units. Colours are traditional Japanese dyes that sit well next
+// to the red header: vermilion, indigo, ochre, plum, pine.
 const UNITS = [
   { title: "פתיחה",        emoji: "🌸", from: 1,  to: 4,  color: "#C0362A" },
-  { title: "דקדוק בסיסי",  emoji: "📖", from: 5,  to: 8,  color: "#0EA5E9" },
-  { title: "פעלים",        emoji: "✍️", from: 9,  to: 13, color: "#F59E0B" },
-  { title: "מתקדם",        emoji: "🏆", from: 14, to: 17, color: "#8B5CF6" },
-  { title: "למטיילים",     emoji: "🗾", from: 18, to: 23, color: "#16A34A" },
+  { title: "דקדוק בסיסי",  emoji: "📖", from: 5,  to: 8,  color: "#2F5573" },
+  { title: "פעלים",        emoji: "✍️", from: 9,  to: 13, color: "#96600F" },
+  { title: "מתקדם",        emoji: "🏆", from: 14, to: 17, color: "#6C4A78" },
+  { title: "למטיילים",     emoji: "🗾", from: 18, to: 23, color: "#4C6B38" },
   { title: "שיחה בטיול",   emoji: "🎒", from: 24, to: 30, color: "#C0362A" },
 ];
 
 // Build the flat list of items (header / node) just like buildPathItems()
-// — preserves order so we can compute zigzag parity from a global node index.
 function buildPathItems(lessons, completedIds) {
   const items = [];
+  // The first lesson that isn't finished. Every lesson stays open; this only
+  // points at the natural next one.
+  const current = lessons.find((l) => !completedIds.has(l.id));
   for (const unit of UNITS) {
     const unitLessons = lessons.filter(l => l.id >= unit.from && l.id <= unit.to);
     const completedInUnit = unitLessons.reduce(
@@ -63,96 +39,55 @@ function buildPathItems(lessons, completedIds) {
       kind: "header",
       title: unit.title,
       emoji: unit.emoji,
-      subtitle: `${completedInUnit} / ${unitLessons.length} שיעורים`,
+      done: completedInUnit,
+      count: unitLessons.length,
       color: unit.color,
     });
     for (const lesson of unitLessons) {
-      const state = completedIds.has(lesson.id) ? "completed" : "active";
-      items.push({ kind: "node", lesson, state });
+      const state = completedIds.has(lesson.id) ? "completed" : lesson === current ? "current" : "open";
+      items.push({ kind: "node", lesson, state, last: lesson === unitLessons[unitLessons.length - 1] });
     }
   }
   return items;
 }
 
 function renderUnitHeader(item) {
-  return el(
-    "section",
-    {
-      class: "unit-header",
-      style: { background: item.color },
-      role: "heading",
-      "aria-level": "2",
-    },
-    el("span", { class: "unit-header__emoji", "aria-hidden": "true" }, item.emoji),
-    el("div", { class: "unit-header__text" },
-      el("div", { class: "unit-header__title" }, item.title),
-      el("div", { class: "unit-header__subtitle" }, item.subtitle),
-    ),
-  );
+  return el("section", { class: "unit", style: { "--unit": item.color } },
+    el("span", { class: "unit__emoji", "aria-hidden": "true" }, item.emoji),
+    el("div", { class: "unit__text" },
+      el("h2", { class: "unit__title" }, item.title),
+      el("div", { class: "unit__bar", "aria-hidden": "true" },
+        el("span", { style: { width: `${(item.done / item.count) * 100}%` } })),
+      el("p", { class: "unit__count" }, item.done === item.count ? "הושלם" : `${item.done} מתוך ${item.count} שיעורים`)));
 }
 
-function nodeBgClass(state) {
-  switch (state) {
-    case "completed": return "bg-node-completed";
-    case "locked":    return "bg-node-locked";
-    case "active":
-    default:          return "bg-node-active";
-  }
+// How far each stop sits from the right edge, in steps: a winding path.
+const BENDS = [0, 1, 2, 1];
+
+// Stepping stones from this stop to the next one.
+function stones(from, to) {
+  return el("span", { class: "stop__stones", "aria-hidden": "true" }, [0.41, 0.5, 0.59].map((t) =>
+    el("i", { style: { "--at": String(t), "--bend": String(from + (to - from) * t) } })));
 }
 
-function renderNode(item, { router, nodeIndex, isLast }) {
-  // Zigzag offset: matches LessonPathAdapter — even index → -X, odd → +X.
-  // Direction value is fed into translateX via a CSS custom property; CSS
-  // owns the magnitude so it can shrink on small screens.
-  const dir = nodeIndex % 2 === 0 ? -1 : 1;
-
-  const lesson = item.lesson;
-  const cls = ["lesson-node", `lesson-node--${item.state}`];
-  if (isLast) cls.push("lesson-node--last");
-
-  // Badge (gold check for completed; lock pill for locked).
-  let badge = null;
-  if (item.state === "completed") {
-    badge = el("span", { class: "lesson-node__badge" },
-      el("img", {
-        src: "assets/icons/ic_completed_badge.svg",
-        alt: "",
-        "aria-hidden": "true",
-      }),
-    );
-  } else if (item.state === "locked") {
-    badge = el("span", { class: "lesson-node__badge lesson-node__badge--lock" },
-      el("img", {
-        src: "assets/icons/ic_lock_node.svg",
-        alt: "",
-        "aria-hidden": "true",
-      }),
-    );
-  }
-
-  const ariaLabel = `${lesson.title}, ${lesson.number}` +
-    (item.state === "completed" ? ", הושלם" :
-     item.state === "locked"    ? ", נעול" : "");
-
-  return el(
-    "button",
-    {
-      type: "button",
-      class: cls,
-      style: { "--node-dir": String(dir) },
-      "aria-label": ariaLabel,
-      onClick: () => router.go(`#/lesson/${lesson.id}`),
-    },
-    el("span", { class: ["lesson-node__circle", nodeBgClass(item.state)] },
-      el("span", { class: "lesson-node__emoji", "aria-hidden": "true" }, lesson.emoji || ""),
-      badge,
-    ),
-    el("div", { class: "lesson-node__label" },
-      el("div", { class: "lesson-node__title" }, lesson.title || ""),
-      el("div", { class: "lesson-node__number" }, lesson.number || ""),
-    ),
-    el("span", { class: "lesson-node__connector", "aria-hidden": "true" }),
-  );
+function renderNode({ lesson, state, last }, n, router) {
+  const bend = BENDS[n % BENDS.length];
+  const done = state === "completed";
+  const now = state === "current";
+  return el("button", {
+    type: "button",
+    class: ["stop", `stop--${state}`],
+    style: { "--bend": String(bend) },
+    "aria-label": `${lesson.title}, ${lesson.number}${done ? ", הושלם" : now ? ", השיעור הבא שלך" : ""}`,
+    onClick: () => router.go(`#/lesson/${lesson.id}`),
+  },
+    last ? null : stones(bend, BENDS[(n + 1) % BENDS.length]),
+    el("span", { class: "stop__circle" },
+      el("span", { class: "stop__emoji", "aria-hidden": "true" }, lesson.emoji || ""),
+      done ? el("span", { class: "stop__done" }, icon("check")) : null),
+    el("span", { class: "stop__label" },
+      el("span", { class: "stop__number" }, now ? "ממשיכים מכאן" : lesson.number || ""),
+      el("span", { class: "stop__title" }, lesson.title || "")));
 }
 
 function renderHeader({ streak, xp }) {
@@ -174,47 +109,30 @@ function renderHeader({ streak, xp }) {
 function renderReviewCard(count, router) {
   const n = Math.min(count, SESSION_SIZE);
   return el("button", { type: "button", class: "review-card", onClick: () => router.go("#/review") },
-    el("span", { class: "review-card__icon", "aria-hidden": "true" }, "🎤"),
+    el("span", { class: "review-card__icon", "aria-hidden": "true" }, icon("mic")),
     el("span", {},
       el("span", { class: "review-card__title" }, "חזרה יומית בקול"),
       el("span", { class: "review-card__sub" }, n === 1 ? "משפט אחד מחכה לך" : `${n} משפטים מחכים לך`)));
 }
 
 export function Learn({ host, ctx }) {
-  ensureStylesheet();
-
-  const { lessons = [], router } = ctx || {};
+  const { lessons = [], router } = ctx;
   const completedIds = getCompletedLessonIds();
   const items = buildPathItems(lessons, completedIds);
 
-  // Walk items, mapping each to a DOM node. Track running node index for
-  // the zigzag, and detect the last NODE entry to suppress its connector
-  // (matches LessonPathAdapter: invisible only on the very last item).
-  let nodeIdx = 0;
-  let lastNodePos = -1;
-  for (let i = items.length - 1; i >= 0; i--) {
-    if (items[i].kind === "node") { lastNodePos = i; break; }
-  }
-
-  const listChildren = items.map((item, pos) => {
-    if (item.kind === "header") {
-      return renderUnitHeader(item);
-    }
-    const isLast = pos === lastNodePos;
-    const nodeEl = renderNode(item, { router, nodeIndex: nodeIdx, isLast });
-    nodeIdx += 1;
-    return nodeEl;
-  });
+  let n = 0;
+  const list = items.map((item) => (item.kind === "header" ? renderUnitHeader(item) : renderNode(item, n++, router)));
 
   const due = duePhrases(lessons, completedIds).length;
-  if (due) listChildren.unshift(renderReviewCard(due, router));
+  if (due) list.unshift(renderReviewCard(due, router));
 
-  const screen = el("div", { class: "learn-screen" },
-    renderHeader({ streak: getStreak(), xp: getTotalXP() }),
-    el("div", { class: "learn-path" },
-      el("div", { class: "learn-path__list" }, listChildren),
-    ),
-  );
+  const path = el("div", { class: "learn-path" }, el("div", { class: "learn-path__list" }, list));
+  mount(host, el("div", { class: "learn-screen" }, renderHeader({ streak: getStreak(), xp: getTotalXP() }), path));
 
-  mount(host, screen);
+  // Open at the next lesson once it is further down than the first screen.
+  const current = path.querySelector(".stop--current");
+  if (current && completedIds.size) {
+    const below = current.getBoundingClientRect().bottom - path.getBoundingClientRect().bottom;
+    if (below > 0) path.scrollTop = below + path.clientHeight * 0.45;
+  }
 }

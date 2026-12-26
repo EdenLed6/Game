@@ -12,9 +12,9 @@
 // Inserting a section header ("דקדוק 📖" / "דוגמאות 💬") whenever the
 // item type changes (Kotlin :544–550). The continue button label updates
 // per appendTeachItem() :567–572:
-//   • more cards remain  → "הבא ↓"
-//   • last card shown + lesson.vocabulary.length > 0 → "מילים חדשות →"
-//   • last card shown + no vocab → "לתרגול →"
+//   • more cards remain  → "הבא"
+//   • last card shown + lesson.vocabulary.length > 0 → "למילים החדשות"
+//   • last card shown + no vocab → "לתרגול"
 //
 // Back-button rewind (Kotlin onBack :196–203): while teachRevealIndex > 1,
 // each tap of the toolbar back arrow decrements the reveal index and
@@ -40,6 +40,7 @@
 
 import { el } from "../../dom.js";
 import { speak } from "../../speaker.js";
+import { soundButton } from "../../feedback.js";
 
 // ─────────────────────────────────────────────────────────────
 // Module-level reveal-index cache
@@ -64,19 +65,36 @@ function clearRevealIndex(lessonId) {
 // ─────────────────────────────────────────────────────────────
 
 // buildGrammarBlock — Kotlin :673–723.
-// surfaceAlt card with a 4dp red side stripe (.lj-teach-grammar adds the
-// stripe via border-inline-start), 16dp inner padding (foundation .lj-card),
-// title 16sp bold primary, body 15sp 1.55, optional pattern block at the
-// bottom on a surface-soft background.
+// Title, explanation and, when the lesson has one, the sentence pattern.
+
+// Lines of the explanation that start with Japanese ("Kore wa nan desu ka? =
+// מה זה?") are isolated, so their punctuation stays on the right side.
+function bodyLines(text) {
+  return String(text || "").split("\n").flatMap((line, i) => {
+    const m = /^([A-Za-z][A-Za-z0-9 ,.?!'’-]*[A-Za-z.?!])(?=\s*(?:=|$))/.exec(line);
+    return [i ? "\n" : "", ...(m ? [el("bdi", { dir: "ltr" }, m[1]), line.slice(m[1].length)] : [line])];
+  });
+}
+
+// "[נושא] wa [שם עצם] desu" is a Japanese sentence with blanks, so it reads
+// left to right and the blanks look like blanks.
+function patternLines(pattern) {
+  return pattern.replace(/\u200e/g, "").split("\n").map((line) => {
+    const ltr = /\[/.test(line) || !/[\u0590-\u05ff]/.test(line.replace(/\(.*\)/, ""));
+    return el("p", { dir: ltr ? "ltr" : "auto" }, line.split(/(\[[^\]]+\])/).filter(Boolean).map((part) =>
+      part[0] === "[" ? el("span", { class: "slot" }, part.slice(1, -1)) : part));
+  });
+}
+
 function buildGrammarCard(grammar) {
   const children = [
     el("h3", { class: "lj-card__title" }, grammar.title || ""),
-    el("p", { class: "lj-card__body" }, grammar.content || ""),
+    el("p", { class: "lj-card__body" }, bodyLines(grammar.content)),
   ];
   const pattern = typeof grammar.pattern === "string" ? grammar.pattern.trim() : "";
   if (pattern.length > 0) {
     children.push(
-      el("div", { class: "lj-grammar-pattern" }, pattern),
+      el("div", { class: "lj-grammar-pattern" }, patternLines(pattern)),
     );
   }
   return el(
@@ -87,9 +105,7 @@ function buildGrammarCard(grammar) {
 }
 
 // buildExampleRow — Kotlin :725–761.
-// surfaceAlt card with a 4dp teal side stripe. Vertical layout: romaji
-// (18sp bold italic, LTR), japanese (16sp muted, LTR, lang="ja"), hebrew
-// chip (15sp bold red on surface-soft pill). Tapping any of the JP-side
+// Romaji, Japanese, Hebrew and a sound button. Tapping any of the JP-side
 // lines triggers TTS via speaker.speak() — same as buildExampleRow's
 // setOnClickListener calls (:740, :749).
 function buildExampleRow(example) {
@@ -140,9 +156,10 @@ function buildExampleRow(example) {
 
   if (hebrew) {
     children.push(
-      el("span", { class: "lj-card-hebrew" }, hebrew),
+      el("p", { class: "lj-card-hebrew" }, hebrew),
     );
   }
+  if (japanese || romaji) children.push(soundButton(japanese || romaji));
 
   return el(
     "section",
@@ -209,7 +226,7 @@ export function Teach({ hostEl, lesson, journey, ctx, preserveState }) {
       // Section header (Kotlin :545–550). VocabItem branch is dead in
       // this step (vocabulary lives in VOCAB), so we only emit the two
       // grammar / example labels.
-      const headerLabel = itemType === "grammar" ? "דקדוק 📖" : "דוגמאות 💬";
+      const headerLabel = itemType === "grammar" ? "דקדוק" : "דוגמאות";
       stepRoot.appendChild(buildSectionHeader(headerLabel));
       lastType = itemType;
     }
@@ -217,6 +234,7 @@ export function Teach({ hostEl, lesson, journey, ctx, preserveState }) {
     const cardEl = itemType === "grammar"
       ? buildGrammarCard(item)
       : buildExampleRow(item);
+    if (i === revealIndex - 1) cardEl.classList.add("lj-card--new");
     stepRoot.appendChild(cardEl);
     lastCardEl = cardEl;
   }
@@ -228,13 +246,12 @@ export function Teach({ hostEl, lesson, journey, ctx, preserveState }) {
   const allDone = revealIndex >= totalItems;
   const hasVocab = Array.isArray(lesson.vocabulary) && lesson.vocabulary.length > 0;
   let continueLabel;
-  if (!allDone)             continueLabel = "הבא ↓";
-  else if (hasVocab)        continueLabel = "מילים חדשות →";
-  else                      continueLabel = "לתרגול →";
+  if (!allDone)             continueLabel = "הבא";
+  else if (hasVocab)        continueLabel = "למילים החדשות";
+  else                      continueLabel = "לתרגול";
 
-  if (journey && typeof journey.setContinueLabel === "function") {
-    journey.setContinueLabel(continueLabel);
-  }
+  journey.setContinueLabel(continueLabel);
+  journey.setStepProgress(totalItems ? (revealIndex - 1) / totalItems : 0);
 
   // ───── Continue override ─────
   // While more cards remain, we intercept the shell's continue button to

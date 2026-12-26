@@ -26,14 +26,14 @@ const PDF_BUTTONS = [
   { label: "📝  תרגול שעות",                  file: "exercise_time.pdf"    },
 ];
 
-// Anchor styled as a full-width red MaterialButton.
+// One row of the materials list.
 function pdfButton({ label, file }) {
   return el("a", {
-    class: "btn btn--block media-btn-link",
+    class: "media-row",
     href: `assets/pdfs/${file}`,
     target: "_blank",
     rel: "noopener",
-  }, label);
+  }, ...label.split(/\s{2,}/).map((part) => el("span", {}, part)));
 }
 
 function header() {
@@ -108,9 +108,6 @@ function podcastCard() {
 }
 
 export function Media({ host /*, ctx */ }) {
-  // Inject screen-specific stylesheet exactly once.
-  ensureStyle();
-
   const screen = el("div", { class: "screen media-screen" },
     header(),
     el("div", { class: "media-screen__scroll" },
@@ -123,17 +120,4 @@ export function Media({ host /*, ctx */ }) {
   );
 
   mount(host, screen);
-}
-
-function ensureStyle() {
-  if (document.getElementById("css-media-screen")) return;
-  // Already linked from index.html? Skip.
-  for (const l of document.querySelectorAll('link[rel="stylesheet"]')) {
-    if (l.getAttribute("href") === "css/screens/media.css") return;
-  }
-  const link = document.createElement("link");
-  link.id   = "css-media-screen";
-  link.rel  = "stylesheet";
-  link.href = "css/screens/media.css";
-  document.head.appendChild(link);
 }

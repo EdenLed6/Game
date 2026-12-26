@@ -16,16 +16,20 @@ export function Speak({ hostEl, lesson, journey }) {
     const last = index >= phrases.length - 1;
     const next = last ? "המשך" : "המשפט הבא";
     journey.setContinueLabel("דלג");
+    journey.setContinueQuiet(true);
+    journey.setStepProgress(index / phrases.length);
     panel = createSpeakPanel({
       phrase,
       onResult: (level) => {
         recordSpoken(phrase.id, level === "great");
         journey.setContinueLabel(next);
+        journey.setContinueQuiet(false);
       },
     });
     hostEl.replaceChildren(el("div", { class: "lj-step lj-step--speak" },
-      el("p", { class: "lj-counter" }, `${index + 1} / ${phrases.length}`),
-      el("p", { class: "sp-lead" }, "הקשיבו ואמרו בקול:"),
+      el("div", { class: "ask" },
+        el("p", { class: "ask__count" }, `${index + 1} / ${phrases.length}`),
+        el("h2", { class: "ask__label" }, "הקשיבו ואמרו בקול")),
       el("p", { class: "sp-prompt" }, phrase.he),
       panel.node,
       index === 0 ? micNote() : null,
