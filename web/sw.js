@@ -1,5 +1,5 @@
 // sw.js — minimal pass-through service worker.
-// Version: 20261226-booklets (bump on every release to trigger
+// Version: 20261227-play (bump on every release to trigger
 //          `updatefound` so installed PWAs pick up new code instead of
 //          serving the bytes they had at install time).
 //

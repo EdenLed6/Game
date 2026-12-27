@@ -261,6 +261,9 @@ function showError(host, message) {
   document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
   let lastTap = 0;
   document.addEventListener("touchend", (e) => {
+    // Buttons are exempt: quick taps on two word tiles are an answer, not a
+    // zoom gesture, and cancelling the second one would swallow it.
+    if (e.target.closest && e.target.closest("button, a, input, textarea, label")) return;
     const now = Date.now();
     if (now - lastTap < 350) e.preventDefault();
     lastTap = now;

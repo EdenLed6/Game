@@ -1,99 +1,42 @@
-// complete.js — Step 6 (showComplete, LessonJourneyActivity.kt:1404–1491).
-//
-// Reached only when the QUIZ step finished with a passing score (>= 80%).
-// The fail/retry path is owned by the QUIZ step itself (Kotlin :1325–1397)
-// and never enters this renderer.
-//
-// Side effects on entering COMPLETE — mirroring Kotlin onQuizComplete()
-// at LessonJourneyActivity.kt:1316–1325. The QUIZ step is responsible for
-// calling Progress.markLessonCompleted(lesson.id) before transitioning;
-// this renderer adds the XP reward and ticks the daily-activity streak,
-// guarded by a per-lesson `awarded` set so re-entering the step (e.g.
-// the user navigates back and forward) does not double-award.
-//
-// Visual layout (per Kotlin :1404–1491):
-//
-//   ┌────────────────────────────────────────────┐
-//   │              🎉   (80sp emoji)             │
-//   │           כל הכבוד!  (28sp red bold)        │
-//   │  השלמת את השיעור <title>!  (16sp on-surf)  │
-//   │       ┌──────────────────────┐             │
-//   │       │   +100 XP ⭐ (24sp)  │  gold card   │
-//   │       └──────────────────────┘             │
-//   └────────────────────────────────────────────┘
-//
-// The shell owns the bottom continue button. We set its label to
-// "המשך ללמוד" (Kotlin :1406) and let journey.advance() route to
-// nextOf("complete") = null → router.go("#/learn").
+// complete.js — last step, reached only after passing the quiz. Awards the XP
+// and the day's streak, and stamps the lesson with a hanamaru.
 
 import { el } from "../../dom.js";
 import { addXP, recordActivity } from "../../store.js";
+import { hanamaru } from "../../icons.js";
+import { play } from "../../sfx.js";
 
-// Module-level guard — keyed by lesson id. Re-entering COMPLETE for the
-// same lesson within a session must not re-award XP or re-tick the streak.
-// recordActivity() is itself same-day idempotent on the streak counter,
-// but we still gate it here so the call happens at most once per lesson
-// per session, matching the Kotlin behaviour of running the side-effects
-// exactly once at the QUIZ→COMPLETE boundary.
+const XP = 100;
+const PETALS = 16;
+
+// Lessons already rewarded in this session, so going back and forward doesn't
+// award twice.
 const awarded = new Set();
+let streak = 0;
 
-export function Complete({ hostEl, lesson, journey, ctx }) {
-  // ── Side effects (Kotlin :1322–1323) ──
-  // Per-lesson guard so going back and forward through the journey within
-  // a single session can't double-award. The persistent storage layer
-  // (store.js → localStorage) is the source of truth across sessions.
-  const lessonKey = Number(lesson.id);
-  if (!awarded.has(lessonKey)) {
-    awarded.add(lessonKey);
-    try { addXP(100); } catch (_) { /* ignore — quota / private mode */ }
-    try { recordActivity(); } catch (_) { /* ignore */ }
+export function Complete({ hostEl, lesson, journey }) {
+  if (!awarded.has(lesson.id)) {
+    awarded.add(lesson.id);
+    addXP(XP);
+    streak = recordActivity();
   }
+  journey.setContinueLabel("המשך ללמוד");
+  play("finish");
 
-  // ── Bottom button label (Kotlin :1406) ──
-  // The shell resets the label to "המשך" before each step renders
-  // (lesson-journey.js :230), so we set it every mount.
-  if (journey && typeof journey.setContinueLabel === "function") {
-    journey.setContinueLabel("המשך ללמוד");
-  }
-  // Continue → nextOf("complete") = null → router.go("#/learn")
-  // (lesson-journey.js :250–255). No override needed — the default
-  // onContinue path already does the right thing.
+  const { score, total } = journey.result || {};
+  const fact = (value, label) => el("li", {}, el("strong", {}, el("bdi", {}, value)), el("span", {}, label));
 
-  // ── Body content ──
-  const children = [];
-
-  // Celebration emoji (Kotlin :1427–1435 — 80sp)
-  children.push(
-    el("div", { class: "lj-complete__emoji", "aria-hidden": "true" }, "🎉"),
-  );
-
-  // "כל הכבוד!" (Kotlin :1438–1448 — 28sp bold, primary red)
-  children.push(
-    el("h2", { class: "lj-complete__title" }, "כל הכבוד!"),
-  );
-
-  // "השלמת את השיעור <title>!" (Kotlin :1451–1460 — 16sp on-surface)
-  children.push(
-    el(
-      "p",
-      { class: "lj-complete__subtitle" },
-      `השלמת את השיעור ${lesson.title || ""}!`,
-    ),
-  );
-
-  // XP badge card (Kotlin :1463–1487 — colorSecondary #F59E0B fill,
-  // 20dp radius, 1dp gold stroke, 32×16 padding, "+100 XP ⭐" 24sp bold).
-  // Kotlin uses goldStroke (#F59E0B) which equals the fill — effectively
-  // a borderless gold card with a subtle elevation shadow.
-  children.push(
-    el(
-      "div",
-      { class: "lj-complete__xp-card" },
-      el("span", { class: "lj-complete__xp-text" }, "+100 XP ⭐"),
-    ),
-  );
-
-  hostEl.appendChild(
-    el("div", { class: "lj-step lj-step--complete" }, ...children),
-  );
+  hostEl.replaceChildren(
+    el("div", { class: "petals", "aria-hidden": "true" }, Array.from({ length: PETALS }, (_, i) =>
+      el("i", { style: { "--x": `${(i * 61) % 100}%`, "--d": `${(i % 7) * 0.45}s`, "--t": `${4.5 + (i % 5) * 0.7}s`, "--s": String(0.7 + (i % 4) * 0.2) } }))),
+    el("div", { class: "lj-step lj-step--end" },
+      el("div", { class: "end__flower" }, hanamaru()),
+      el("h2", { class: "end__title" }, "כל הכבוד!"),
+      el("p", { class: "end__text" }, `השלמת את השיעור ${lesson.title || ""}`),
+      el("ul", { class: "facts" },
+        fact(`+${XP}`, "XP"),
+        total ? fact(`${score} / ${total}`, "בחידון") : null,
+        streak ? fact(String(streak), streak === 1 ? "יום ראשון ברצף" : "ימים ברצף") : null),
+      el("p", { class: "end__aside" },
+        el("bdi", {}, "Hanamaru"), " ", el("span", { lang: "ja" }, "はなまる"), " הוא הפרח שמורים ביפן מציירים על עבודה מצוינת.")));
 }

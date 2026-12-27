@@ -21,10 +21,12 @@
 //   │   └──────────────────────────────┘  │
 //   └─────────────────────────────────────┘
 //
-// Bottom continue button label: "התחל ✨" (Kotlin :248). Tapping it calls
+// Bottom continue button label: "מתחילים" (Kotlin :248). Tapping it calls
 // journey.advance() which goes to TEACH.
 
 import { el } from "../../dom.js";
+import { icon } from "../../icons.js";
+import { soundButton } from "../../feedback.js";
 
 // Build the verbatim Vimeo URL with the same query params the Android
 // WebView used (LessonJourneyActivity.kt:443). We accept the URL as-is
@@ -46,11 +48,11 @@ function buildEmbedUrl(rawUrl) {
 }
 
 export function Intro({ hostEl, lesson, journey }) {
-  // Per Kotlin :248 — the bottom continue button reads "התחל ✨" on INTRO.
+  // Per Kotlin :248 — the bottom continue button reads "מתחילים" on INTRO.
   // The shell resets the label to "המשך" before calling each step renderer
   // (lesson-journey.js :230), so we have to set it every time we mount.
   if (journey && typeof journey.setContinueLabel === "function") {
-    journey.setContinueLabel("התחל ✨");
+    journey.setContinueLabel("מתחילים");
   }
 
   // Children we'll append to the step root, in order.
@@ -122,7 +124,7 @@ export function Intro({ hostEl, lesson, journey }) {
         class: "lj-intro__big-play",
         "aria-label": "נגן / השהה",
       },
-      el("span", { class: "lj-intro__big-play-icon", "aria-hidden": "true" }, "▶"),
+      el("span", { class: "lj-intro__big-play-icon", "aria-hidden": "true" }, icon("play")),
       el("span", { class: "lj-intro__big-play-label" }, "נגן"),
     );
     const fullscreenBtn = el(
@@ -132,7 +134,7 @@ export function Intro({ hostEl, lesson, journey }) {
         class: "lj-intro__big-fs",
         "aria-label": "מסך מלא",
       },
-      el("span", { class: "lj-intro__big-fs-icon", "aria-hidden": "true" }, "⛶"),
+      el("span", { class: "lj-intro__big-fs-icon", "aria-hidden": "true" }, icon("expand")),
       el("span", { class: "lj-intro__big-fs-label" }, "מסך מלא"),
     );
     const controls = el(
@@ -172,17 +174,17 @@ export function Intro({ hostEl, lesson, journey }) {
         player = new window.Vimeo.Player(iframe);
         player.on("play", () => {
           isPlaying = true;
-          playBtn.querySelector(".lj-intro__big-play-icon").textContent = "⏸";
+          playBtn.querySelector(".lj-intro__big-play-icon").replaceChildren(icon("pause"));
           playBtn.querySelector(".lj-intro__big-play-label").textContent = "השהה";
         });
         player.on("pause", () => {
           isPlaying = false;
-          playBtn.querySelector(".lj-intro__big-play-icon").textContent = "▶";
+          playBtn.querySelector(".lj-intro__big-play-icon").replaceChildren(icon("play"));
           playBtn.querySelector(".lj-intro__big-play-label").textContent = "נגן";
         });
         player.on("ended", () => {
           isPlaying = false;
-          playBtn.querySelector(".lj-intro__big-play-icon").textContent = "▶";
+          playBtn.querySelector(".lj-intro__big-play-icon").replaceChildren(icon("play"));
           playBtn.querySelector(".lj-intro__big-play-label").textContent = "נגן";
         });
       } catch (_) { /* SDK loaded but player init failed — buttons noop */ }
@@ -208,34 +210,19 @@ export function Intro({ hostEl, lesson, journey }) {
   }
 
   // ── Preview card (Kotlin :316–364) ──
-  // "בשיעור זה תלמד:" + first 3 vocab items as "japanese = hebrew" bullets.
-  // Hidden entirely when the lesson has no vocabulary.
-  const vocab = Array.isArray(lesson.vocabulary) ? lesson.vocabulary : [];
-  const preview = vocab.slice(0, 3);
+  // The first three words, each one tappable. Hidden when there are none.
+  const preview = (lesson.vocabulary || []).slice(0, 3);
   if (preview.length > 0) {
-    const list = el(
-      "ul",
-      { class: "lj-intro__preview-list" },
-      ...preview.map((item) =>
-        el(
-          "li",
-          { class: "lj-intro__preview-item" },
-          // Japanese stays in its native script (RTL page, but the JP+
-          // Hebrew "=" line reads naturally inside the RTL flow). Render
-          // the whole row as plain text — no LTR island needed because
-          // both halves are short and the "=" is balanced punctuation.
-          `${item.japanese || ""} = ${item.hebrew || ""}`,
-        ),
-      ),
-    );
-
     children.push(
-      el(
-        "section",
-        { class: "lj-card lj-intro__preview" },
-        el("h3", { class: "lj-intro__preview-title" }, "בשיעור זה תלמד:"),
-        list,
-      ),
+      el("section", { class: "lj-card lj-intro__preview" },
+        el("h3", { class: "lj-intro__preview-title" }, "בשיעור הזה"),
+        el("ul", { class: "words" }, preview.map((item) =>
+          el("li", { class: "word" },
+            el("span", { class: "word__emoji", "aria-hidden": "true" }, item.emoji || ""),
+            el("span", { class: "word__text" },
+              el("bdi", { class: "word__romaji" }, item.romaji || ""),
+              el("span", { class: "word__he" }, item.hebrew || "")),
+            soundButton(item.japanese || item.romaji || ""))))),
     );
   }
 

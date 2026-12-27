@@ -1,0 +1,312 @@
+/* shell.css — the frame around every screen: install banner, top header,
+ * bottom navigation and their sizes. Eden likes these as they are; screens
+ * change inside the frame, not the frame itself.
+ *
+ * Sizes are clamp(phone, vw, wide) because some phones report a very wide
+ * viewport. !important is left over from when this sheet had to beat the
+ * per-screen ones.
+ */
+
+/* ---------- Screen shell ---------- */
+.learn-screen {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---------- Header banner (HeaderLinearLayout port) ---------- */
+.learn-header {
+  flex: 0 0 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  color: #FFFFFF;
+  background-image: url("../assets/bg_header.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+
+.learn-header__title {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 24px;        /* matches tvAppTitle 24sp */
+  font-weight: 700;
+  color: #FFFFFF;
+  /* Keep "Kimura" left-aligned visually even in RTL doc */
+  letter-spacing: 0.2px;
+}
+
+.learn-header__chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+/* Chip inner spans — base .bg-stats-chip already handles pill height/font.
+ * gap: 4px (base) → marginStart 4dp on count text in XML. */
+.learn-header .bg-stats-chip .chip-emoji {
+  line-height: 1;
+}
+
+.learn-header .bg-stats-chip .chip-count {
+  color: #FFFFFF;
+}
+
+/* ── Header (HeaderLinearLayout port) ─────────────────────────── */
+
+.lj-header {
+  position: relative;
+  background-image: url("../assets/bg_header.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--color-primary, #C0362A);
+  color: #fff;
+}
+
+/* LinearProgressIndicator — 6dp track #4DFFFFFF, indicator gold. */
+.lj-progress {
+  position: relative;
+  height: 6px;
+  margin-top: 44px; /* paddingTop 44dp from XML */
+  background-color: rgba(255, 255, 255, 0.30); /* #4DFFFFFF */
+  overflow: hidden;
+}
+.lj-progress__fill {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background-color: var(--color-secondary, #F59E0B);
+  transition: width 250ms ease;
+}
+
+/* 56dp toolbar row — back button (44dp) / centered title / 44dp spacer */
+.lj-toolbar {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 8px; /* paddingStart/End 8dp */
+}
+.lj-back {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.lj-back:active {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.lj-back img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1); /* tint white, mirrors app:tint=white */
+}
+/* RTL: ic_arrow_back.svg points left in source; the app's RTL layout
+ * mirrors it automatically. We do the same with a CSS transform. */
+[dir="rtl"] .lj-back img { transform: scaleX(-1); }
+
+.lj-title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 16px; /* 16sp */
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+.lj-toolbar__spacer {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+:root {
+  /* Header / bottom nav / shells */
+  --dim-bottom-nav-height: clamp(96px, 22vw, 200px) !important;
+  --dim-bottom-nav-icon: clamp(60px, 14vw, 130px) !important;
+  --dim-header-height: clamp(120px, 26vw, 240px) !important;
+  --dim-header-pad-x: clamp(16px, 5vw, 40px) !important;
+  --dim-stats-chip-h: clamp(40px, 9vw, 80px) !important;
+  --dim-copyright-bar-text: clamp(11px, 2.6vw, 22px) !important;
+  --dim-copyright-bar-pad-y: clamp(3px, 1vw, 8px) !important;
+  --dim-bottom-rule: 3px !important;
+
+  /* Typography (used via var() in many screen sheets) */
+  --font-size-display: clamp(36px, 9vw, 90px) !important;
+  --font-size-score: clamp(40px, 11vw, 110px) !important;
+  --font-size-app-title: clamp(28px, 7vw, 60px) !important;
+  --font-size-screen-title: clamp(22px, 5.5vw, 46px) !important;
+  --font-size-screen-subtitle: clamp(14px, 3.6vw, 28px) !important;
+  --font-size-card-title: clamp(20px, 5.5vw, 42px) !important;
+  --font-size-stat-num-large: clamp(28px, 7vw, 60px) !important;
+  --font-size-body: clamp(16px, 4.5vw, 34px) !important;
+  --font-size-label: clamp(14px, 3.8vw, 28px) !important;
+  --font-size-caption: clamp(13px, 3.3vw, 24px) !important;
+
+  /* Spacing tokens */
+  --dim-activity-horizontal-margin: clamp(16px, 5vw, 40px) !important;
+  --dim-activity-vertical-margin: clamp(16px, 5vw, 40px) !important;
+  --dim-card-margin: clamp(8px, 2.5vw, 20px) !important;
+  --dim-card-corner-radius: clamp(16px, 4.5vw, 32px) !important;
+  --dim-card-corner-radius-large: clamp(20px, 5.5vw, 40px) !important;
+  --dim-card-corner-radius-small: clamp(12px, 3.5vw, 24px) !important;
+  --dim-button-corner-radius: clamp(20px, 5.5vw, 40px) !important;
+  --dim-hero-padding: clamp(20px, 6vw, 50px) !important;
+  --dim-section-spacing: clamp(16px, 5vw, 40px) !important;
+  --dim-icon-bubble-size: clamp(56px, 14vw, 130px) !important;
+  --dim-icon-bubble-size-large: clamp(72px, 17vw, 160px) !important;
+}
+
+.copyright-bar {
+  font-size: clamp(10px, 2.5vw, 18px) !important;
+  padding: clamp(2px, 0.8vw, 8px) 0 !important;
+}
+
+/* PWA install button — full-width red banner under the copyright bar.
+ * Always visible in the regular web (per user: show all the time, no
+ * dismiss). Hidden only inside the installed PWA via display-mode. */
+.pwa-install-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(8px, 2vw, 12px) !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: clamp(10px, 2.6vw, 16px) clamp(16px, 4vw, 24px) !important;
+  background: linear-gradient(180deg, var(--color-primary, #C0362A), var(--color-primary-dark, #8A1F16)) !important;
+  color: #fff !important;
+  font-size: clamp(15px, 4vw, 20px) !important;
+  font-weight: 700 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.18) !important;
+}
+.pwa-install-btn:active { opacity: 0.9 !important; }
+.pwa-install-btn__icon { font-size: 1.15em !important; line-height: 1 !important; }
+
+/* Hide entirely when running as the installed PWA. */
+@media (display-mode: standalone) {
+  .pwa-install-btn { display: none !important; }
+}
+
+.bottom-nav__btn img {
+  width: clamp(48px, 13vw, 120px) !important;
+  height: clamp(48px, 13vw, 120px) !important;
+}
+.bottom-nav__btn span {
+  font-size: clamp(11px, 3vw, 22px) !important;
+}
+
+.learn-header {
+  flex: 0 0 clamp(120px, 26vw, 240px) !important;
+  height: clamp(120px, 26vw, 240px) !important;
+  padding: 0 clamp(16px, 5vw, 32px) !important;
+  gap: clamp(8px, 2vw, 16px) !important;
+}
+.learn-header__title { font-size: clamp(24px, 7vw, 56px) !important; }
+.learn-header .bg-stats-chip {
+  padding: clamp(6px, 2vw, 14px) clamp(10px, 3vw, 22px) !important;
+  font-size: clamp(14px, 4vw, 28px) !important;
+  border-radius: clamp(20px, 6vw, 50px) !important;
+}
+.learn-header .bg-stats-chip .chip-emoji { font-size: clamp(14px, 4vw, 28px) !important; }
+.learn-header .bg-stats-chip .chip-count { font-size: clamp(14px, 4vw, 28px) !important; }
+
+.lj-progress { height: clamp(5px, 1.5vw, 10px) !important; margin-top: clamp(28px, 8vw, 60px) !important; }
+.lj-toolbar { height: clamp(48px, 12vw, 90px) !important; padding: 0 clamp(8px, 2vw, 16px) !important; }
+.lj-back { width: clamp(36px, 10vw, 72px) !important; height: clamp(36px, 10vw, 72px) !important; }
+.lj-back img { width: clamp(20px, 5.5vw, 40px) !important; height: clamp(20px, 5.5vw, 40px) !important; }
+.lj-title { font-size: clamp(18px, 5vw, 36px) !important; }
+.lj-toolbar__spacer { width: clamp(36px, 10vw, 72px) !important; height: clamp(36px, 10vw, 72px) !important; }
+/* ── Typefaces ───────────────────────────────────────────── */
+
+body, .copyright-bar, .pwa-install-btn, .bottom-nav__btn span {
+  font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+.lj-title, .learn-header__title {
+  font-family: "Frank Ruhl Libre", "Heebo", serif !important;
+}
+
+/* ── Bottom-nav active-tab indicator ─────────────────────── */
+
+.bottom-nav__btn {
+  position: relative !important;
+  transition: transform 0.25s cubic-bezier(.4, 0, .2, 1) !important;
+}
+.bottom-nav__btn img {
+  transition: transform 0.25s cubic-bezier(.4, 0, .2, 1),
+              filter 0.25s ease !important;
+  filter: saturate(0.85) brightness(1.02) !important;
+}
+.bottom-nav__btn[aria-current="page"] img {
+  transform: translateY(-2px) scale(1.06) !important;
+  filter: saturate(1.1)
+          drop-shadow(0 4px 8px color-mix(in oklab,
+            var(--color-primary, #C0362A) 40%, transparent)) !important;
+}
+/* Soft red radial glow behind the active icon. Positioned via a
+ * pseudo-element so it can sit underneath without affecting layout. */
+.bottom-nav__btn[aria-current="page"]::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 4px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: clamp(58px, 14vw, 96px) !important;
+  height: clamp(58px, 14vw, 96px) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at center,
+    color-mix(in oklab, var(--color-primary, #C0362A) 14%, transparent) 0%,
+    transparent 70%) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+/* Thin red→gold underline beneath the active label */
+.bottom-nav__btn[aria-current="page"] span {
+  position: relative !important;
+  font-weight: 800 !important;
+}
+.bottom-nav__btn[aria-current="page"] span::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: -4px !important;
+  transform: translateX(-50%) !important;
+  width: clamp(20px, 5vw, 32px) !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--color-primary, #C0362A) 35%,
+    #C99A4B 50%,
+    var(--color-primary, #C0362A) 65%,
+    transparent 100%) !important;
+}
+
+/* A phone held sideways has no height to spare for the lesson header. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .lj-progress { margin-top: 0 !important; }
+  .lj-toolbar { height: 44px !important; }
+  .lesson-journey .lj-title { font-size: 18px !important; }
+}

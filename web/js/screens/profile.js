@@ -12,6 +12,7 @@
 //   5. Red full-width "אפס התקדמות" button
 
 import { el, mount } from "../dom.js";
+import { soundOn, setSound, play } from "../sfx.js";
 import {
   getStreak,
   getTotalXP,
@@ -171,6 +172,16 @@ function progressCard(state) {
   );
 }
 
+function soundSwitch() {
+  const box = el("input", {
+    type: "checkbox", role: "switch", checked: soundOn(),
+    onChange: () => { setSound(box.checked); if (box.checked) play("right"); },
+  });
+  return el("label", { class: "profile-sound" },
+    el("span", {}, el("strong", {}, "צלילים בתרגילים"), el("small", {}, "צליל קצר ורטט אחרי כל תשובה")),
+    box);
+}
+
 function resetButton(rerender) {
   const onReset = () => {
     if (!window.confirm(RESET_CONFIRM_TEXT)) return;
@@ -179,15 +190,13 @@ function resetButton(rerender) {
   };
   return el("button", {
     type: "button",
-    class: "btn btn--block profile-reset",
+    class: "profile-reset",
     onClick: onReset,
   }, "אפס התקדמות");
 }
 
 // ---------- main ----------
 export function Profile({ host /*, ctx */ }) {
-  ensureStyle();
-
   function readState() {
     return {
       name:      getProfileName(),
@@ -207,6 +216,7 @@ export function Profile({ host /*, ctx */ }) {
           identityCard(state, render),
           statsRow(state),
           progressCard(state),
+          soundSwitch(),
           resetButton(render),
         ),
       ),
@@ -215,17 +225,4 @@ export function Profile({ host /*, ctx */ }) {
   }
 
   render();
-}
-
-function ensureStyle() {
-  if (document.getElementById("css-profile-screen")) return;
-  // Already linked from index.html? Skip.
-  for (const l of document.querySelectorAll('link[rel="stylesheet"]')) {
-    if (l.getAttribute("href") === "css/screens/profile.css") return;
-  }
-  const link = document.createElement("link");
-  link.id   = "css-profile-screen";
-  link.rel  = "stylesheet";
-  link.href = "css/screens/profile.css";
-  document.head.appendChild(link);
 }

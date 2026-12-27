@@ -9,12 +9,14 @@
 // phrase was said well, later attempts are for fun and aren't reported.
 
 import { el } from "./dom.js";
+import { icon } from "./icons.js";
+import { play as sound } from "./sfx.js";
 import { speak, stopSpeaking, SLOW } from "./speaker.js";
 import { canRecognize, canRecord, listen, record } from "./recognizer.js";
 import { scoreSpeech } from "./japanese.js";
 
 const FEEDBACK = {
-  great: "✓ מצוין, הבנו אותך!",
+  great: "מצוין, הבנו אותך!",
   close: "כמעט! שימו לב למילים המסומנות",
   retry: "עוד לא הבנו. הקשיבו ונסו שוב",
 };
@@ -39,16 +41,16 @@ export function createSpeakPanel({ phrase, recall = false, onResult = () => {} }
   const feedback = el("p", { class: "sp-feedback", role: "status" });
   const heard = el("p", { class: "sp-heard" });
   const extra = el("div", { class: "sp-row" });
-  const micIcon = el("span", { class: "sp-mic__icon", "aria-hidden": "true" }, "🎤");
+  const micIcon = el("span", { class: "sp-mic__icon", "aria-hidden": "true" }, icon("mic"));
   const micLabel = el("span", {}, "");
   const mic = el("button", { type: "button", class: "sp-mic", onClick: onMic }, micIcon, micLabel);
   const button = (label, onClick, primary) =>
     el("button", { type: "button", class: ["sp-btn", primary && "sp-btn--primary"], onClick }, label);
 
-  const reveal = button("👁 הצג תשובה", () => { showModel(); speak(phrase.ja); });
+  const reveal = button([icon("eye"), "הצג תשובה"], () => { showModel(); speak(phrase.ja); });
   const listenRow = el("div", { class: "sp-row" },
-    button("🔊 השמע", () => play(1)),
-    button("🐢 לאט", () => play(SLOW)));
+    button([icon("volume"), "השמע"], () => play(1)),
+    button([icon("slow"), "לאט"], () => play(SLOW)));
 
   const node = el("div", { class: "sp-panel" },
     model, recall ? reveal : null, listenRow, mic, feedback, heard, extra);
@@ -69,7 +71,7 @@ export function createSpeakPanel({ phrase, recall = false, onResult = () => {} }
   }
   function setMic(state) {
     mic.classList.toggle("sp-mic--on", state === "on");
-    micIcon.textContent = state === "on" ? "■" : "🎤";
+    micIcon.replaceChildren(icon(state === "on" ? "stop" : "mic"));
     micLabel.textContent = state === "on" ? "מקשיבים... לחצו לסיום"
       : state === "again" ? "עוד פעם"
       : compareOnly || !canRecognize() ? "הקליטו את עצמכם" : "דברו";
@@ -91,8 +93,8 @@ export function createSpeakPanel({ phrase, recall = false, onResult = () => {} }
   function askSelf() {
     const rate = (level, text) => () => { extra.replaceChildren(); setFeedback(text, level); setMic("again"); report(level); };
     extra.replaceChildren(
-      recordingUrl ? button("▶ ההקלטה שלי", () => { stopSpeaking(); new Audio(recordingUrl).play().catch(() => {}); }) : "",
-      button("✓ נשמע דומה", rate("great", "יופי! ממשיכים"), true),
+      recordingUrl ? button([icon("play"), "ההקלטה שלי"], () => { stopSpeaking(); new Audio(recordingUrl).play().catch(() => {}); }) : "",
+      button("נשמע דומה", rate("great", "יופי! ממשיכים"), true),
       button("עוד לא", rate("retry", "זה בסדר. המשפט יחזור אליכם בחזרה היומית")),
     );
   }
@@ -134,6 +136,7 @@ export function createSpeakPanel({ phrase, recall = false, onResult = () => {} }
     showWords(s.words);
     setFeedback(FEEDBACK[s.level], s.level);
     heard.replaceChildren("שמענו: ", el("bdi", { lang: "ja" }, s.heard || result.alternatives[0] || ""));
+    sound(s.level === "retry" ? "wrong" : s.level === "great" ? "right" : "tap");
     report(s.level);
     if (s.level !== "great") play(SLOW);
     feedback.scrollIntoView({ behavior: "smooth", block: "center" });
